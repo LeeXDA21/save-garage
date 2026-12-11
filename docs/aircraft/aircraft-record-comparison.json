@@ -1,0 +1,19 @@
+{
+  "scope": "synthetic LAZER via Banshee; no private records",
+  "stock": {
+    "model": "b39b0ae6",
+    "spec": "dd5cc823",
+    "item": "66a60ae5",
+    "words": 77,
+    "tags": [
+      1,
+      7
+    ]
+  },
+  "untracked": {
+    "words": 76,
+    "removed": "6cfddd3e",
+    "otherComponents": "unchanged"
+  },
+  "verification": "tests/test_aircraft_reports.py"
+}

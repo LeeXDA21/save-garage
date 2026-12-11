@@ -1,0 +1,16 @@
+hash64	DB_line	DB_name	evidence	params	return	OM_line	OM_name	OM_confidence
+73ECAFC5B85FCEBB	3087	DOES_VEHICLE_HAVE_WEAPONS	openrage:exe-behaviour+list-medium		Any	3015	_0x73ECAFC5B85FCEBB	unnamed
+7F0389929C8724FE	3362	_GET_AVAILABLE_VEHICLE_WEAPONS_FOR_PED	openrage:exe-ghidra-medium		Any	3276	_0x7F0389929C8724FE	unnamed
+32C7CD23EFE8A7D4	1360	GET_CURRENT_PED_VEHICLE_WEAPON	openrage:listing | ragengineer:		Any	1323	_0x32C7CD23EFE8A7D4	unnamed
+3D3C62558A3AA67C	1636	SET_CURRENT_PED_VEHICLE_WEAPON	openrage:listing | ragengineer:		Any	1592	_0x3D3C62558A3AA67C	unnamed
+E5D157829F6B52FE	6103	GET_VEHICLE_PED_IS_IN | GET_VEHICLE_PED_IS_USING	onlymoisties:likely | openrage:listing | ragengineer:	Entity ped, BOOL includeLastVehicle	Entity	5942	GET_VEHICLE_PED_IS_IN	likely
+6471F11FF69D8A77	2687	PLAYER_PED_ID	onlymoisties:likely | openrage:listing | ragengineer:		Entity	2621	PLAYER_PED_ID	confirmed
+011502588BA7C4E6	25	GET_LAST_PED_IN_VEHICLE_SEAT | GET_PED_IN_VEHICLE_SEAT	onlymoisties:likely | openrage:listing	Entity veh, int seat	Entity	24	GET_PED_IN_VEHICLE_SEAT	likely
+EE3A097B6582F6EB	6364	TASK_WARP_PED_INTO_VEHICLE	openrage:listing | ragengineer:		Any	6196	SET_PED_INTO_VEHICLE	confirmed
+9DB903CF05D701C5	4164	REQUEST_MODEL	onlymoisties:likely | openrage:listing | ragengineer:	Hash model	void	4056	REQUEST_MODEL	likely
+8D3BF9249A7145EE	3728	HAS_MODEL_LOADED | _REQUEST_MODEL_ASYNC	onlymoisties:likely | openrage:exe-behaviour-medium	Hash model	Any	3631	HAS_MODEL_LOADED	likely
+E964952958DEF7B3	6207	_CREATE_VEHICLE_FROM_SETUP_ASYNC	openrage:exe-ghidra-consensus	Any struct_	Any	6044	_0xE964952958DEF7B3	likely
+D726B338CE1546BF	5744	_CREATE_VEHICLE_ASYNC	openrage:exe-ghidra-consensus-3		Any	5588	_0xD726B338CE1546BF	unnamed
+3B546F7668FF1710	1582	INVENTORY_GET_INVENTORY_ITEM	openrage:listing | ragengineer:		Any	1541	_0x3B546F7668FF1710	unnamed
+A827E8BD9BAD4E2C	4427	_GET_DEFAULT_ITEM_SLOT_INFO | _ITEMDATABASE_GET_DEFAULT_ITEM_SLOT	openrage:exe-ghidra-medium | ragengineer:		Any	4313	_0xA827E8BD9BAD4E2C	unnamed
+E7A37576779202C1	6156	INVENTORY_GET_GUID_FROM_ITEMID	openrage:listing | ragengineer:		Any	5994	_0xE7A37576779202C1	unnamed

@@ -1,0 +1,10 @@
+{
+  "scope": "test designs only; no private identifiers",
+  "A": "existing Banshee slot",
+  "B": "genuine item, memory only; listing not supported",
+  "C": "blocked: no schema",
+  "D": "no proved omission",
+  "E": "existing untrack on A only",
+  "F": "blocked: no native storage schema",
+  "G": "Drafter slot control; same delivery service"
+}

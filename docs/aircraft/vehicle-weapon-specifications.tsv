@@ -1,0 +1,14 @@
+hash32	label	verified_literal	texts_line	Portuguese_label	prog8_comparison_lines
+5AAE9333	Machine Gun		59661	Metralhadora	44221,357646,518144,527808
+750A50D2	Missile Turret Jet	vehicle_weaponspec_missile_turret_jet	77135	Torreta de mísseis de jato	44225,357650,518151,527812
+7635EFA6	Spray		77907	Burrifar	44228,357653,518159,527815
+163B0DF6	Tank cannon	vehicle_weaponspec_tank_default	14714	Canhão de tanque	44237,357662,518174,527824
+33B3A657	Tank cannon (Ridgway)	vehicle_weaponspec_tank_ridgway	34118	Canhão de tanque	44240,357665,518182,527827
+4E585B87	Missiles		51469	Mísseis	44220,44243,357645,357668,518143,518185,527807,527830
+CEA17E4B	Rockets		136317	Foguetes	44253,357678,518195,527840
+0555971D	Chemical spray		3484	Produtos químicos em spray	44256,357681,518202,527843
+153CA05F	Rocket Turret APC		14043	Torreta de foguetes APC	44219,44259,357644,357684,518142,518205,527806,527846
+85E41350	Manure spray	vehicle_weaponspec_manure_spray	88268	Spray de esterco	44267,357692,518213,527854
+8CC22E4A	Water cannon		92843	Canhão de água	44270,357695,518220,527857
+B6579B91	Missile		120285	Míssil	44252,44273,357677,357698,518194,518227,527839,527860
+6AF53031	Buzzard qualifier (not in filter)	vehicle_weaponspec_player_buzzard_default	-	-	not seen

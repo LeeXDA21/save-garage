@@ -1,0 +1,111 @@
+{
+  "build": "PPSA38500 01.002.001 per decompiler README",
+  "coverage": "18 decompiled programs; nodes are not necessarily connected",
+  "nodes": [
+    {
+      "script": "prog6_c3607fd5.c",
+      "function": "func_43b04",
+      "lines": "59614,59703-59704,60360,91262",
+      "observed": "maps input rendered 71334.9f to 9CD9EBEF; float formatting prevents exact reverse mapping",
+      "confidence": "high for constant"
+    },
+    {
+      "script": "prog6_c3607fd5.c",
+      "function": "func_443d0",
+      "lines": "59977,60263-60264,91275",
+      "observed": "A976680F accepted by predicate; decompiler call arity inconsistent",
+      "confidence": "medium"
+    },
+    {
+      "script": "prog6_c3607fd5.c",
+      "function": "func_9a170",
+      "lines": "130238-130273",
+      "observed": "a1 guard; when f68 clear writes 185876641 to f10, B39B0AE6 to f18, clears fields, sets f68, dispatches T957d20a2_m9b7c2ce0 and func_40207; void. No proven direct caller",
+      "confidence": "high writes; medium cheat attribution"
+    },
+    {
+      "script": "prog6_c3607fd5.c",
+      "function": "func_40207",
+      "lines": "56835 onward",
+      "observed": "shared dispatch helper; stack_underflow at call; no recovered creation edge",
+      "confidence": "low semantics"
+    },
+    {
+      "script": "prog6_c3607fd5.c",
+      "function": "func_39c6d",
+      "lines": "51304",
+      "observed": "9DB903CF05D701C5 model request candidate, no LAZER link",
+      "confidence": "low attribution"
+    },
+    {
+      "script": "prog3_48391b87.c",
+      "function": "func_2c6fd",
+      "lines": "45584-45612",
+      "observed": "E964952958DEF7B3(setup, field38, 2810) -> tested async result; generic alternative",
+      "confidence": "medium"
+    },
+    {
+      "script": "prog9_0e8e47d1.c",
+      "function": "func_14d628",
+      "lines": "314977,315015",
+      "observed": "E964952958DEF7B3 result stored at f68; independent setup path",
+      "confidence": "medium"
+    },
+    {
+      "script": "prog5_08d17348.c",
+      "function": "func_589b28",
+      "lines": "1326427,1326443",
+      "observed": "D726B338CE1546BF(*a0, field50, 32118) -> local result, generic",
+      "confidence": "medium"
+    },
+    {
+      "script": "prog5_08d17348.c",
+      "function": "func_f083",
+      "lines": "15122,15145-15157",
+      "observed": "D7E2D44A triggers inventory lookup and probable default-slot resolution before GUID lookup",
+      "confidence": "medium"
+    },
+    {
+      "script": "prog8_17ca1d94.c",
+      "function": "func_31e8b",
+      "lines": "44200-44276,44529",
+      "observed": "entity check, 73ECAFC5B85FCEBB(vehicle) then 7F0389929C8724FE(vehicle, player ped, output list); tests candidate IDs",
+      "confidence": "medium"
+    },
+    {
+      "script": "prog8_17ca1d94.c",
+      "function": "func_27b5b0",
+      "lines": "527786-527857",
+      "observed": "parallel predicate; same filter",
+      "confidence": "medium"
+    },
+    {
+      "script": "prog8_17ca1d94.c",
+      "function": "func_198f31",
+      "lines": "357568-357742,476208-476213",
+      "observed": "called by 236b25 when a1 true; reads available list, reads current selection then filters IDs and assigns positions",
+      "confidence": "medium"
+    },
+    {
+      "script": "prog8_17ca1d94.c",
+      "function": "func_18d7e6",
+      "lines": "346961-346967",
+      "observed": "32C7CD23EFE8A7D4(ped,out) then compares selection; boolean expression",
+      "confidence": "medium"
+    },
+    {
+      "script": "prog8_17ca1d94.c",
+      "function": "func_18d812",
+      "lines": "346969-346978",
+      "observed": "guard then 3D3C62558A3AA67C(ped,entry); result ignored",
+      "confidence": "medium"
+    },
+    {
+      "script": "prog8_17ca1d94.c",
+      "function": "func_26e808",
+      "lines": "518135-518229",
+      "observed": "fallback mapping uses 57F7942E and DC5A957A; not evidence of loadout assignment",
+      "confidence": "high constants only"
+    }
+  ]
+}

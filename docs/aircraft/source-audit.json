@@ -1,0 +1,71 @@
+{
+  "https://github.com/DurtyFree/gta-vi-data-dumps": {
+    "commit": "d8c6bc8dfaa7c1456336f5fdaf74aca85a457e13",
+    "branches": []
+  },
+  "https://github.com/NotHGM/gta6-hash-database": {
+    "commit": "66a512b7943ac226c3d1a6764b65f2f2eeac1410",
+    "branches": [
+      "main"
+    ]
+  },
+  "https://github.com/KillianG/gta6-mod-sdk": {
+    "commit": "f2386b29371d018e0b5a1eb479a899b830a5a404",
+    "branches": [
+      "feat/game-api",
+      "fix/darner-image-name",
+      "fix/title-layout",
+      "main"
+    ]
+  },
+  "https://github.com/OnlyMoisties/gta6-native-db": {
+    "commit": "82a6c32c5fa9bb39e67dfa47c2b1237f1292a91b",
+    "branches": [
+      "main"
+    ]
+  },
+  "https://github.com/shyncf-source/gta6-runtime-hashes": {
+    "commit": "330dd7a115409293949f5dcd1d432342b0e80cb6",
+    "branches": []
+  },
+  "https://github.com/ACDevkit/Kerosene": {
+    "commit": "8df19a53bdc6a2dc2708c2bd3fcaea63eed74eed",
+    "branches": []
+  },
+  "https://github.com/NotHGM/save-garage": {
+    "commit": "91d531b5f1566475bf005c32c14e8f69e4c9c917",
+    "branches": [
+      "main"
+    ]
+  },
+  "https://github.com/Kieron-Austin/GTA6-Decompiled-Scripts": {
+    "commit": "65fc5aa9a23cd75c3e4c6b5c67b35124573bac13",
+    "branches": [
+      "main"
+    ]
+  },
+  "https://github.com/holdmysocks/SixNG": {
+    "commit": "9b7c665dcfda1bd6b6a173dca9f32148f0be4da2",
+    "branches": []
+  },
+  "https://github.com/spk-c/ViceHex": {
+    "commit": "d122c85844764ba5f3dc2895e74489691af6c92a",
+    "branches": [
+      "dependabot/github_actions/actions/configure-pages-6",
+      "dependabot/github_actions/actions/deploy-pages-5",
+      "dependabot/github_actions/actions/upload-pages-artifact-5",
+      "dependabot/pip/cryptography-gte-51.0.0-and-lt-52.0.0",
+      "main"
+    ]
+  },
+  "https://github.com/letilav0/VISE": {
+    "commit": "b76f6f2a453f370260f043af51156bcf8b14eb5f",
+    "branches": []
+  },
+  "https://github.com/LeeXDA21/save-garage": {
+    "commit": "91d531b5f1566475bf005c32c14e8f69e4c9c917",
+    "branches": [
+      "research/aircraft-weapons"
+    ]
+  }
+}
