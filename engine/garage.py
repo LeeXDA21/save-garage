@@ -7308,6 +7308,18 @@ def _wheel_evidence(words, children):
             'runtimeAvailability': 'not observable in save'}
 
 
+def _aircraft_inventory(children):
+    """Direct saved inventory only. The shared slot can also contain unrelated items."""
+    return {
+        'childCount': len(children),
+        'entries': [
+            dict(item=fl.hexid(c['item']), slot=fl.hexid(c['slot']),
+                 quantity=c.get('qty'), equipped=c.get('eq'))
+            for c in children if c['slot'] == 0xd7e2d44a or c['item'] in WHEEL_IDS
+        ],
+    }
+
+
 def aircraft_reports(records, vehicles, view=None, visible=None):
     """Saved aircraft only. Export no plates, serials, record keys, GUIDs or raw save bytes."""
     by_key = {}
@@ -7358,6 +7370,7 @@ def aircraft_reports(records, vehicles, view=None, visible=None):
                           preset=fl.hexid(cols[V_PRESET] & M32), bits=fl.hexid(cols[V_BITS] & M32))
             if view:
                 children = view['kids'].get(row['guid'], ())
+                report['savedInventory'] = _aircraft_inventory(children)
             if row['item'] != info['item']:
                 report['allowedCallSlot'] = bool(assigned and assigned['hash'] in SLOT_CARS)
             car = (visible or {}).get(row['guid'] & M64)

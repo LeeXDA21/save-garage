@@ -1,6 +1,7 @@
 # Project LAZER, unofficial modification. GPL v3 with the additional terms in NOTICE.
 """Synthetic aircraft diagnostics; no local save fixtures required."""
 import copy
+import json
 import unittest
 import zlib
 
@@ -42,6 +43,44 @@ class AircraftReports(unittest.TestCase):
         report, = g.aircraft_reports([self.rec], rows)
         self.assertEqual(report['link'], 'catalogue')
         self.assertNotIn('allowedCallSlot', report)
+
+    def test_inventory_evidence_keeps_slot_and_item_distinct(self):
+        report, = g.read(self.save)['aircraftReports']
+        self.assertEqual(report['savedInventory'], {'childCount': 0, 'entries': []})
+        row, = self.rows
+        shared = dict(item=42, slot=0xd7e2d44a, eq=False, qty=2, guid=99)
+        hit = dict(item=0x750a50d2, slot=3, eq=True, qty=1)
+        view = dict(invs=[{}], kids={row['guid']: [shared, hit, dict(item=1, slot=2)], 0: [hit]})
+        report, = g.aircraft_reports([self.rec], self.rows, view)
+        self.assertEqual(report['savedInventory'], dict(childCount=3, entries=[
+            dict(item='0000002a', slot='d7e2d44a', quantity=2, equipped=False),
+            dict(item='750a50d2', slot='00000003', quantity=1, equipped=True)]))
+        self.assertEqual(report['wheel']['childHits'], ['750a50d2'])
+        self.assertEqual(report['wheel']['runtimeAvailability'], 'not observable in save')
+        for rows, source in [(self.rows, None), ([], view), (self.rows * 2, view)]:
+            report, = g.aircraft_reports([self.rec], rows, source)
+            self.assertNotIn('savedInventory', report)
+
+    def test_lazer_call_only_substitutes_vehicle_item(self):
+        fixture = call.Synthetic()
+        fixture.setUp()
+        request = fixture.call()
+        del request['add'][0]['slotModel']
+        own = g.fl.Save(g.apply(fixture.base, request)[0])
+        inventory = json.loads(own.text(g.SEC_INV))
+        items = inventory[g.fl.CODE][g.fl.key(g.SEC_INV)][g.K_INVS][0][g.K_VEH][g.I]['$data']
+        self.assertEqual(items, [0x97f01789])
+        for model in sorted(g.SLOT_CARS):
+            with self.subTest(slot=g.model_label(model)):
+                req = fixture.call(slotModel=g.fl.hexid(model))
+                called = g.fl.Save(g.apply(fixture.base, req)[0])
+                self.assertEqual([e[0] for e in called.ents], [e[0] for e in own.ents])
+                self.assertEqual(len(own.secs), len(called.secs))
+                for ent, before, after in zip(own.ents, own.secs, called.secs):
+                    if ent[0] != g.SEC_INV:
+                        self.assertEqual(before, after)
+                items[0] = g.MODELS[model]['item']
+                self.assertEqual(json.loads(called.text(g.SEC_INV)), inventory)
 
     def test_no_false_join(self):
         for records, rows, link in [([self.rec], [], 'unlinked'), ([self.rec], self.rows * 2, 'ambiguous'),
