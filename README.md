@@ -1,3 +1,6 @@
+**Project LAZER — unofficial modified version of Save Garage.** Not made, checked or supported by NotHGM.
+Based on Save Garage by NotHGM (https://github.com/NotHGM/save-garage)
+
 <h1 align="center">
   <img src="assets/banner.png" alt="Save Garage: a free GTA 6 save editor for PS5 and Xbox story saves. No jailbreak." width="100%">
 </h1>

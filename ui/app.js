@@ -13325,7 +13325,7 @@
       : sub === 'merge' ? mmEditor(s, plan)                // EXPCODES' FORK: Car Editor Studio (ST.on), else Merge Cars' Workbench
       : sub === 'special' ? gaEditions(s, plan) + gaStandouts(s, plan) + gaSpecials(s, plan, true)
       : sub === 'props' ? gaProperties(s)
-      : gaGarages(s, plan) + gaNumberClash(s) + gaTracker(s);
+      : gaAircraft(G.aircraftReports) + gaGarages(s, plan) + gaNumberClash(s) + gaTracker(s);
     // the Experimental switch (1.51.0: at the top of the tab, where it is seen; Garages and properties points here)
     const expOn = gaExpOn(s.file);
     const expBar = `<div class="ga-exp-top${expOn ? ' is-on' : ''}"><label class="toggle exp-switch"><input type="checkbox" role="switch" id="ga-exp" data-ga-exp aria-describedby="ga-exp-top-help" ${expOn ? 'checked' : ''}><span class="track" aria-hidden="true"></span> ${sign('caution')}<strong>Experimental</strong></label>
@@ -13817,6 +13817,22 @@
       return {pid, xs, main, head, mainSpots, parkLists, allSpots, planned: xs.some(x => x.planned)};
     });
   }
+  function gaAircraft(reports) {
+    if (!reports?.length) return '';
+    const hits = ids => ids == null ? 'unknown' : ids.join(', ') || 'none';
+    return `<details class="callout"><summary>Aircraft diagnostics (${reports.length})</summary>
+      <p>Saved records with valid checksums only. Pending edits are excluded. A matching item does not prove registration.</p>
+      ${reports.map(r => `<h4>${esc(r.label)} · ${esc(r.model)}</h4>
+        <p>Spec ${esc(r.spec)} · Catalogue item ${esc(r.catalogueItem)} · CRC-32 ${esc(r.crc32)}</p>
+        <p>Inventory: ${esc(r.link)} ${esc(r.assignedLabel || '')} ${esc(r.assignedItem || '')} · Storage: ${esc(r.storage || r.location || 'unknown')}</p>
+        <p>${r.layout === 'decoded' ? esc(r.wordCount + ' components · Tracker: ' + (r.trackers.join(', ') || 'none recognised')) : 'Unknown layout'}
+        · Stock component list: ${r.stockWords == null ? 'unknown' : r.stockWords ? 'matches' : 'different'}</p>
+        ${r.allowedCallSlot === false ? '<p class="note warn">This inventory item is not offered for new ScooterBrothers calls.</p>' : ''}
+        <p>Wheel IDs in components: ${esc(hits(r.wheel.wordHits))} · Direct inventory items: ${esc(hits(r.wheel.childHits))}</p>`).join('')}
+      <p>These matches do not determine which entries the pilot sees in flight.</p>
+      <button type="button" class="btn" data-act="ga-aircraft-report">Export aircraft report (JSON)</button></details>`;
+  }
+
   function gaGarages(s, plan) {
     const G = S.garage[s.file], X = gaIndex(G), g = gaDraft(s.file);
     const groups = gaPropGroups(plan);
@@ -28068,6 +28084,16 @@
       if (a === 'ga-exp-goto') { const x = $('#ga-exp'); x?.scrollIntoView({block: 'center', behavior: motionOK() ? 'smooth' : 'auto'}); x?.focus({preventScroll: true}); return; }
       if (a === 'ga-siren-reset') { delete g.sirens[b.dataset.key]; gaTidy(s.file); gaRender(); return; }
       if (a === 'ga-owner-reset') { delete g.owners[b.dataset.key]; gaTidy(s.file); gaRender(); return; }
+      if (a === 'ga-aircraft-report') {
+        const reports = S.garage[s.file]?.aircraftReports;
+        if (!reports?.length) return;
+        const link = document.createElement('a');
+        link.download = 'aircraft-report.json';
+        link.href = URL.createObjectURL(new Blob([JSON.stringify(reports, null, 2)], {type: 'application/json'}));
+        document.body.append(link); link.click(); link.remove();
+        setTimeout(() => URL.revokeObjectURL(link.href), 5000);
+        return;
+      }
       if (a === 'ga-gfilter') { S.ga.garageKey = b.dataset.key || ''; gaRender(); return; }
       if (a === 'ga-lfilter') { S.ga.looseFilter = b.dataset.filter || ''; gaRender(); return; }
       if (a === 'ga-pfilter') { S.ga.propFilter = b.dataset.filter || 'all'; gaRender(); return; }

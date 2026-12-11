@@ -7290,6 +7290,84 @@ def _verify_shared(out, objects):
 
 
 # ---------------------------------------------------------------- read
+# Project LAZER: prog8_17ca1d94.c:357640-357707, labels and pins in docs/aircraft.
+# These are virtual wheel identifiers, not an aircraft loadout or a compatibility list.
+WHEEL_IDS = {
+    0x5aae9333: 'Machine Gun', 0x750a50d2: 'Missile Turret Jet', 0x7635efa6: 'Spray',
+    0x163b0df6: 'Tank cannon', 0x33b3a657: 'Tank cannon (Ridgway)', 0x4e585b87: 'Missiles',
+    0xcea17e4b: 'Rockets', 0x0555971d: 'Chemical spray', 0x153ca05f: 'Rocket Turret APC',
+    0x85e41350: 'Manure spray', 0x8cc22e4a: 'Water cannon', 0xb6579b91: 'Missile',
+}
+
+
+def _wheel_evidence(words, children):
+    """Report literal matches separately. Neither source describes the live pilot menu."""
+    return {'wordHits': None if words is None else [fl.hexid(w) for w in words if w in WHEEL_IDS],
+            'childHits': None if children is None else [fl.hexid(c['item']) for c in children
+                                                       if c['item'] in WHEEL_IDS],
+            'runtimeAvailability': 'not observable in save'}
+
+
+def aircraft_reports(records, vehicles, view=None, visible=None):
+    """Saved aircraft only. Export no plates, serials, record keys, GUIDs or raw save bytes."""
+    by_key = {}
+    for v in vehicles:
+        key = v['cols'][V_KEY] & M32
+        if key:
+            by_key.setdefault(key, []).append(v)
+    if view:
+        for other in view['invs'][1:]:
+            col = (other.get(K_VEH) or {}).get(V_KEY) or {}
+            for key in col.get('$data', []):
+                if isinstance(key, int) and key & M32 in by_key:
+                    by_key[key & M32].append(None)
+    trackers = {**TRACKER_WORDS, **CALLED_TRACKER_WORDS}
+    counts = Counter(r[K_REC_ID] & M32 for r in records
+                     if isinstance(r, dict) and type(r.get(K_REC_ID)) is int)
+    reports = []
+    for record in records:
+        raw = _record_raw(record)
+        model = _record_model(raw)
+        if model not in AIRCRAFT:
+            continue
+        key = record[K_REC_ID] & M32
+        rows = by_key.get(key, [])
+        spec = struct.unpack_from('<I', raw, 16)[0]
+        words = record_words(raw)
+        info = MODELS[model]
+        stock = gs.STOCK.get(model)
+        report = dict(label=info['label'], model=fl.hexid(model), spec=fl.hexid(spec),
+                      catalogueItem=fl.hexid(info['item']), crc32=fl.hexid(zlib.crc32(raw)),
+                      length=len(raw), link='unlinked', layout='unknown')
+        if words is not None:
+            report.update(layout='decoded', wordCount=len(words),
+                          tags=[1] + [t for t, _, _, _ in record_tlvs(raw)],
+                          trackers=[trackers[w] for w in words if w in trackers])
+            if stock and 'parts_hex' in stock:
+                report['stockWords'] = bytes.fromhex(stock['parts_hex']) == raw[42:42 + 4 * len(words)]
+                report['stockSpec'] = spec == stock['spec']
+        children = None
+        if counts[key] != 1 or len(rows) > 1:
+            report['link'] = 'ambiguous'
+        elif rows:
+            row = rows[0]
+            cols = row['cols']
+            assigned = next((m for m in MODELS.values() if m['item'] == row['item']), None)
+            report.update(link='catalogue' if row['item'] == info['item'] else 'different item',
+                          assignedItem=fl.hexid(row['item']), assignedLabel=assigned['label'] if assigned else 'Unknown',
+                          preset=fl.hexid(cols[V_PRESET] & M32), bits=fl.hexid(cols[V_BITS] & M32))
+            if view:
+                children = view['kids'].get(row['guid'], ())
+            if row['item'] != info['item']:
+                report['allowedCallSlot'] = bool(assigned and assigned['hash'] in SLOT_CARS)
+            car = (visible or {}).get(row['guid'] & M64)
+            if car:
+                report.update(location=car['where'], storage=car['storage'], owner=car['owner'])
+        report['wheel'] = _wheel_evidence(words, children)
+        reports.append(report)
+    return reports
+
+
 def read(b):
     """What the Garage part can do with a save: its vehicles, its garages and their spots, every property with its
     kind and whether the save owns it, the catalogue with each model's tag and donor, the edition cars, the budgets."""
@@ -7509,6 +7587,8 @@ def read(b):
             if mh is not None:
                 mod_models.add(mh)
         out['vehicles'] = vehicles
+        out['aircraftReports'] = aircraft_reports(recs_list, v['vehicles'], v,
+                                                  {int(car['guid'], 16): car for car in vehicles})
         out['untag'] = {'count': sum(1 for x in tags.values() if x is None), 'experimental': True, 'tested': False}
         # RECORD NUMBERS (1.58.0): cars whose record number another record of the save has, and which "renumber" changes
         try:
