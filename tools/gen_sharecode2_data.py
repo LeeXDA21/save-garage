@@ -210,7 +210,8 @@ def blob(values, indent='    '):
 def render_py(tables, versions):
     import vehicleshare_data as vd
     names = list(vd.SUFFIXES) + list(tables['suffixes'])
-    assert len(names) < 256
+    if len(names) >= 256:
+        raise AssertionError
     rh = ''.join('%08x%08x%02x' % (w, i, names.index(s)) for w, i, s in tables['rowitems'])
     rows = '\n'.join("    '%s'" % rh[k:k + 108] for k in range(0, len(rh), 108)) or "    ''"
     sfx = '\n'.join('    %r,' % s for s in tables['suffixes'])

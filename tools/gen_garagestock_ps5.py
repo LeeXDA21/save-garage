@@ -78,17 +78,22 @@ def build(recipes_path, vehicles_path, text):
             continue
         mh = int(r['modelHash'], 16) & M32
         m = models.get(mh)
-        assert m is not None and m[0] and J(m[0]) == mh, r['name']
+        if not (m is not None and m[0] and J(m[0]) == mh):
+            raise AssertionError(r['name'])
         if m[6] != 'garage_seen' or mh in gd.DONORS or mh in have:
             continue                                    # addable already (a donor or a stock build) or not a garage car
         spec = int(r['variationHash'], 16) & M32
-        assert spec == J(m[0] + '_base_spec'), r['name']
+        if spec != J(m[0] + '_base_spec'):
+            raise AssertionError(r['name'])
         parts = [int(p, 16) & M32 for p in r['partIds']]
-        assert len(parts) == len(set(parts)) and 0 < len(parts) <= 512, r['name']
-        assert not set(parts) & (TRACKERS | UPGRADE_WORDS), r['name']
+        if not (len(parts) == len(set(parts)) and 0 < len(parts) <= 512):
+            raise AssertionError(r['name'])
+        if set(parts) & (TRACKERS | UPGRADE_WORDS):
+            raise AssertionError(r['name'])
         game = [[p for p in c if p != MARKER] for c in configurations(vehicles, mh)]
         kept = [p for p in parts if p != MARKER]
-        assert kept in game, r['name']                  # one of the game's own configurations, part for part
+        if kept not in game:
+            raise AssertionError(r['name'])
         cfg_no = game.index(kept)
         rows.append((mh, spec, 0, 0, 'ps5standout', (), b''.join(p.to_bytes(4, 'little') for p in kept).hex(),
                      '%s: %s (game configuration %d)' % (m[0], r['name'], cfg_no)))
