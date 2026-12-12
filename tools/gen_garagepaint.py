@@ -65,7 +65,8 @@ CATEGORY = 0xed7efce5                       # the catalogue's Paint Type items
 PART, OPTIONS, PAINT_TYPE, COAT = '0caef606', 'f5e9d7df', '1f6c6730', '2b84f07e'
 FILM_IOR = '5f4aa231'
 LAYERS = (J('paint1_type'), J('paint2_type'), J('paint3_type'))
-assert LAYERS == (0xc22b0bd3, 0x1fd596cb, 0xdd9e4400)
+if LAYERS != (0xc22b0bd3, 0x1fd596cb, 0xdd9e4400):
+    raise AssertionError
 # the shop's colour shift finishes first, Flip (the Chameleon Elegy's) at the top
 SHIFT_ORDER = ('Flip', 'Fine Flake Glitter Flip', 'Medium Flake Glitter Flip', 'Large Flake Glitter Flip', 'Pearlescent')
 # the shop's plain finishes after the colour shift ones, in the shop's own sense of order (gloss, metallic, matte,

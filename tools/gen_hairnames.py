@@ -81,7 +81,8 @@ def parts_model(model):
 
 
 def label(p):
-    assert p['type'] in TYPES and p['tex'] in TEXTURES and p['len'] in LENGTHS, p
+    if not (p['type'] in TYPES and p['tex'] in TEXTURES and p['len'] in LENGTHS):
+        raise AssertionError(p)
     out = '%s, %s (%s), style %d' % (TYPES[p['type']], p['tex'], LENGTHS[p['len']], p['n'])
     if p.get('fringe'):
         out += ', fringe %d' % p['fringe']
@@ -116,11 +117,13 @@ def build():
                                       ('hashdb', parts_model(hdb[x]) if x in hdb else None)) if p]
         key = ('type', 'n', 'tex', 'len')
         for s, p in cands[1:]:
-            assert [p[k] for k in key] == [cands[0][1][k] for k in key], (x, cands)
+            if [p[k] for k in key] != [cands[0][1][k] for k in key]:
+                raise AssertionError(x, cands)
         if x in story:
             names[x], src[x] = story[x], 'storyhair'
             continue
-        assert cands, ('no name for style', x)
+        if not cands:
+            raise AssertionError('no name for style', x)
         names[x], src[x] = label(cands[0][1]), cands[0][0]
         g = (garmentnames.LABELS.get(x) or [''])[0]
         ctx = re.fullmatch(r'Hair: .*\(([^)]+)\)', g)
@@ -128,7 +131,8 @@ def build():
             names[x] += ' (%s)' % ctx.group(1)
     for h in sorted(hairdata.COLOURS):
         x = '%08x' % h
-        assert x in ldt and R_COLOUR.fullmatch(ldt[x]), ('no name for colour', x)
+        if not (x in ldt and R_COLOUR.fullmatch(ldt[x])):
+            raise AssertionError('no name for colour', x)
         names[x], src[x] = ldt[x], 'ldt'
     assert len(names) == len(hairdata.STYLES) + len(hairdata.COLOURS)
     return names, src

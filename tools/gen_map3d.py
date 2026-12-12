@@ -85,9 +85,11 @@ def sha(p):
 
 def read_ground(p=MAP / 'ground.bin.gz'):
     raw = gzip.decompress(Path(p).read_bytes())
-    assert raw[:4] == b'SGGR'
+    if raw[:4] != b'SGGR':
+        raise AssertionError
     ver, cell, w, h, x_min, y_max = struct.unpack_from('<HHHHii', raw, 4)
-    assert ver == 2 and cell == 8
+    if not (ver == 2 and cell == 8):
+        raise AssertionError
     n = w * h
 
     def plane(k):
@@ -99,7 +101,8 @@ def read_ground(p=MAP / 'ground.bin.gz'):
 
 def read_world(p=MAP / 'world.bin.gz'):
     b = gzip.decompress(Path(p).read_bytes())
-    assert b[:4] == b'SGWD' and struct.unpack_from('<H', b, 4)[0] == 2
+    if not (b[:4] == b'SGWD' and struct.unpack_from('<H', b, 4)[0] == 2):
+        raise AssertionError
     tw, th, x0, y0, step = struct.unpack_from('<HHfff', b, 6)
     o = 22
     tv = np.frombuffer(b, '<u2', tw * th, o).reshape(th, tw)
@@ -316,7 +319,8 @@ def pack_tile(col, row, x0, y1, ground, water, bld):
 
 def unpack_tile(b):
     """The inverse of pack_tile (tests)."""
-    assert b[:4] == b'SGMT'
+    if b[:4] != b'SGMT':
+        raise AssertionError
     ver, lod, flags, col, row, x0, y1, size, n = struct.unpack_from('<HBBHHiiHH', b, 4)
     o = 24
     nn = n * n

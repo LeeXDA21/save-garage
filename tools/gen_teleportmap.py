@@ -136,11 +136,13 @@ def planes(a):
 def ground(derived, shaded):
     meta = json.load(open(derived / 'heights' / 'heights.json'))
     g8 = meta['grid_8m']
-    assert g8['cell_m'] == 8
+    if g8['cell_m'] != 8:
+        raise AssertionError
     lo = load_png(derived / 'heights' / 'nav_lowest_8m.png')
     hi = load_png(derived / 'heights' / 'nav_highest_8m.png')
     H, W = lo.shape
-    assert (W, H) == (g8['width'], g8['height'])
+    if (W, H) != (g8['width'], g8['height']):
+        raise AssertionError
     xs = g8['x_min'] + (np.arange(W) + 0.5) * 8
     ys = g8['y_max'] - (np.arange(H) + 0.5) * 8
     mask = water_mask(shaded, xs, ys)
@@ -159,7 +161,8 @@ def ground(derived, shaded):
     code = np.where(land, street, np.where(water, 1, 0))
     down = np.where(land, street - low, 0)
     up = np.where(land, np.where((high > 0) & (high - street >= UPPER_MIN * 10), high - street, 0), high)
-    assert down.min() >= 0 and up.min() >= 0 and code.max() < 65536 and up.max() < ROAD_BIT
+    if not (down.min() >= 0 and up.min() >= 0 and code.max() < 65536 and up.max() < ROAD_BIT):
+        raise AssertionError
     x_min, y_max = int(g8['x_min'] + c0 * 8), int(g8['y_max'] - r0 * 8)
     roads_here = road_cells(derived, x_min, y_max, *code.shape)
     up = np.where((up > 0) & roads_here, up | ROAD_BIT, up)
@@ -237,7 +240,8 @@ def terrain(derived, shaded):
     step = (ux.max() - x0) / round((ux.max() - x0) / step)          # the exact spacing (the floats are 32-bit)
     col = np.round((wx - x0) / step).astype(int)
     row = np.round((y1 - wy) / step).astype(int)
-    assert np.allclose(x0 + col * step, wx, atol=0.05) and np.allclose(y1 - row * step, wy, atol=0.05)
+    if not (np.allclose(x0 + col * step, wx, atol=0.05) and np.allclose(y1 - row * step, wy, atol=0.05)):
+        raise AssertionError
     w, h = col.max() + 1, row.max() + 1
     grid = np.zeros((h, w), np.int32)
     # the heights: the ground under each vertex (the lower height plane's median over 40 m), not the world height map's
@@ -322,7 +326,8 @@ def pack_lines(lines, ox, oy):
         p = np.round(np.asarray(l, np.float64)).astype(np.int64)
         d = np.diff(np.vstack([[ox, oy], p]), axis=0)
         # a jump too long for i16 is split by repeating a point: not needed for this map (checked)
-        assert np.abs(d).max() < 32767
+        if np.abs(d).max() >= 32767:
+            raise AssertionError
         out.write(d.astype('<i2').tobytes())
         pts += len(l)
     return out.getvalue(), len(lines), pts
@@ -379,7 +384,8 @@ def envelope(derived):
     """The two height planes, the water and the roads on LAND's grid: the height planes' 8 m grid, cut to the ground
     grid's box and LAND_MARGIN."""
     meta = json.load(open(derived / 'map' / 'envelope.json'))
-    assert meta['cell_m'] == 8
+    if meta['cell_m'] != 8:
+        raise AssertionError
     top = load_png(derived / 'map' / 'envelope_max_8m.png') * 706 / 65535 - 302
     low = load_png(derived / 'map' / 'envelope_min_8m.png') * 706 / 65535 - 302
     wq = load_png(derived / 'map' / 'water_8m.png')
@@ -451,7 +457,8 @@ def buildings_raster(derived, x_min, y_max, H, W, low):
     shapes and real heights, with the road grid kept clear by the caller (road_clear_mask)."""
     meta = json.load(open(derived / 'map' / 'buildings.json'))
     g = meta['grid']
-    assert g['cell'] == 8
+    if g['cell'] != 8:
+        raise AssertionError
     zoff, zstep = meta['z']['offset'], meta['z']['step']
     full = load_png(derived / 'map' / 'buildings_roof_8m.png').astype(np.int64)     # 0 = none, else roof z code
     roofv = np.zeros((H, W), np.int64)
@@ -604,7 +611,8 @@ def pack_lines3(lines, ox, oy):
         p = np.asarray(l, np.float64)
         xy = np.round(p[:, :2]).astype(np.int64)
         d = np.diff(np.vstack([[ox, oy], xy]), axis=0)
-        assert np.abs(d).max() < 32767
+        if np.abs(d).max() >= 32767:
+            raise AssertionError
         z = np.clip(np.round(p[:, 2] * 10), -32000, 32000).astype(np.int64)
         out.write(np.column_stack([d, z]).astype('<i2').tobytes())
         pts += len(l)
@@ -899,7 +907,8 @@ def gm_pack(kind, chunks, x_min, y_max):
         out.write(np.array([len(q) for q in rings], '<u2').tobytes())
         p = np.round(np.vstack(rings)).astype(np.int64)
         d = np.diff(np.vstack([[x_min + cc * CHUNK * 8, y_max - cr * CHUNK * 8], p]), axis=0)
-        assert np.abs(d).max() < 32767 and max(len(q) for q in rings) < 65536
+        if not (np.abs(d).max() < 32767 and max(len(q) for q in rings) < 65536):
+            raise AssertionError
         out.write(d.astype('<i2').tobytes())
         pts += len(p)
     return out.getvalue(), pts

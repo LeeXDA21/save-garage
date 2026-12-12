@@ -2394,7 +2394,8 @@ def _check_mods(mh, pairs, force=False):
             out[slot] = (part, gmods.ITEM.get(part, 0))
             continue
         item = gmods.ITEM.get(part, 0)
-        assert part not in TRACKER_WORDS and item not in TRACKER_ITEMS
+        if not (part not in TRACKER_WORDS and item not in TRACKER_ITEMS):
+            raise AssertionError
         out[slot] = (part, item)
     return out
 
@@ -3055,7 +3056,8 @@ def _check_partswap(mh, pairs):
         item = gmods.ITEM.get(part, 0) if grade == 'own' else 0
         if item in TRACKER_ITEMS:
             raise fl.FeatureError('mod_tracker')
-        assert slot in sl and part not in TRACKER_WORDS
+        if not (slot in sl and part not in TRACKER_WORDS):
+            raise AssertionError
         out[slot] = (part, item)
     return out
 

@@ -139,8 +139,10 @@ WORD_TIERS = ((0b0, 1, 8, 0), (0b10, 2, 12, 256), (0b110, 3, 15, 256 + 4096))
 ITEM_BITS = 13                                         # 0 and 13 bits for an item of vd.ITEMS (6,844 < 8,192), 1 + raw
 SUFFIX_BITS = 7                                        # 0 and 7 bits for a suffix of vd.SUFFIXES (72 < 128)
 BASE_NONE, BASE_STOCK, BASE_DONOR, BASE_BUILD = 0, 1, 2, 3
-assert len(vd.ITEMS) <= 1 << ITEM_BITS and len(vd.SUFFIXES) <= 1 << SUFFIX_BITS
-assert len(vd.WORDS) <= 256 + 4096 + (1 << 15) and len(vn.NAMES) < 128
+if not (len(vd.ITEMS) <= 1 << ITEM_BITS and len(vd.SUFFIXES) <= 1 << SUFFIX_BITS):
+    raise AssertionError
+if not (len(vd.WORDS) <= 256 + 4096 + (1 << 15) and len(vn.NAMES) < 128):
+    raise AssertionError
 
 
 def _err(code, detail=None):
