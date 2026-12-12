@@ -4,7 +4,7 @@
 
 ## Hardware evidence
 
-The player reports no LAZER option in Scooter Bros after the genuine-item test was provided. Treat this as C provisionally. The exact loaded file and presence of a Banshee listing were not independently verified. No D delivery result has been supplied. The earlier found aircraft was a parking pickup. [Upstream's Banshee delivery report](../../engine/garage.py#L147-L163) comes from a different tester.
+The player reported no LAZER entry with C. With D the player saw Banshee, requested delivery, received a LAZER and saw the ordinary wheel immediately on entry. The earlier found aircraft was a parking pickup. The timing of active assignment in D is unknown. No observation holds delivery and active state fixed while changing the ItemId.
 
 The exterior B aircraft could move with the correct vehicle wheel. The reported change coincided with “Vitello → Atlantic Court Garage” and “P-996 LAZER active”. The screenshot shows both messages with the ordinary wheel. This supersedes the first-motion hypothesis. Activation and replacement remain confounded. A missing phone entry happens before delivery and cannot establish the cause of a later wheel change.
 
@@ -29,5 +29,11 @@ The [trial verifier](../../tools/lazer_trial.py) restored C byte-for-byte from D
 
 1. Keep an independent backup. Load each separate test copy with the same character and game version. Check all Scooter Bros groups away from the garage, with a known road car visible. Avoid entering the enclosed garage because the jet can collide with it.
 2. Look for LAZER in C and Banshee in D. Record listing, request availability, arrival model and active notification independently. Test delivery only with clear space. Restore the pre-test backup afterward.
-3. D visible with C absent would show an ItemId-dependent listing with unchanged flags and record. It cannot distinguish an inventory allowlist from an item-derived model check. Both absent calls for checking baseline garage and character visibility before changing flags.
+3. D visible with C absent supports an ItemId-dependent listing with unchanged flags and record. It cannot distinguish an inventory allowlist from an item-derived model check. The same saved flag value alone cannot explain the difference.
 4. Next trace the f90 collection producer and resolve +0x18. Compare a stock civilian plane with a verified listable military ground vehicle under matched ownership. For activation, compare B with a game-written resave immediately after the notification using tools/lazer_activation.py. Do not infer inventory reconstruction from the notification alone.
+
+## Name versus listing
+
+[Program 8, func_1a1f2f](https://github.com/Kieron-Austin/GTA6-Decompiled-Scripts/blob/65fc5aa9a23cd75c3e4c6b5c67b35124573bac13/prog8_17ca1d94.c#L365741-L365758) takes f90 from a10. The call at 474893 shows 18 arguments for 19 parameters, so tracing the provider by position alone is unsafe. The list formatter calls func_1a302e at 480216, 480358 and 480468, downstream of grouping. [The formatter](https://github.com/Kieron-Austin/GTA6-Decompiled-Scripts/blob/65fc5aa9a23cd75c3e4c6b5c67b35124573bac13/prog8_17ca1d94.c#L366239-L366312) reads two candidate words at +0x24 and +0x28 and builds text with one or two placeholders (CCB5FAC3 and 24DD2F91). These runtime offsets are inferred. [Flying and Machine](../../engine/vehiclenames.py) are ordinary name words 05197088 and 53BAF439. Neither is an inventory type.
+
+Private test copies E (D proxy) and F (C genuine) set only NameOptions1 B3D46C50 from zero to signed -1745873015, the [P-996 LAZER text label](https://github.com/shyncf-source/gta6-runtime-hashes/blob/330dd7a115409293949f5dcd1d432342b0e80cb6/data/label_tables/vehicles.tsv#L293-L294). NameOptions2 stays zero. Both parse in Save Garage and differ from each other only in ItemId. Each grew by 16 bytes with alignment. This label is outside the normal word lists and the editor shows no decoded nickname. Retail behaviour is unknown. It could be rejected, ignored or reset. E tests label rendering on an eligible row. F tests whether a label has any upstream effect, with absence expected. Neither is a wheel fix. Revert using the unmodified backup.
