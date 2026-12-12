@@ -66,6 +66,8 @@ class FakeGarlicSaves:
                 self.downloads += 1
                 how = self.results.pop(0) if self.results else 'ok'
                 out = args[args.index('-o') + 1]
+                if cwd is not None:  # Windows curl resolves relative -o names in the supplied directory.
+                    out = Path(cwd) / out
                 if how == 'silent':
                     Path(out).write_bytes(b'PK\3\4 part')
                     raise CURL18
