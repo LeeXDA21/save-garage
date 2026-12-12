@@ -159,7 +159,7 @@ def _num(tok):
 def _pos(t, path):
     """(x, y, z) floats and their raw tokens at path (an object {$x, $y, $z})."""
     try:
-        if set(k for k, _ in je.members(t, path)) != set(AXES):
+        if {k for k, _ in je.members(t, path)} != set(AXES):
             raise fl.FeatureError('layout_changed')
         toks = tuple(je.get(t, path + [a]) for a in AXES)
     except je.PathError as e:

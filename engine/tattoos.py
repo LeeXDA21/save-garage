@@ -542,7 +542,7 @@ def _insert_edit(t, nth, inv, row_at, vals, items_new):
             t = items._rewrite_array(t, vs, [olds.get(e) or b'%d' % e for e in items_new])
         elif k == guns.LISTS[0]:
             cm = fl.members(t, vs)
-            if set(c for c, _, _ in cm) != set(vals):
+            if {c for c, _, _ in cm} != set(vals):
                 raise fl.FeatureError('items_layout')
             for ck, cvs, cve in reversed(cm):
                 toks = items._array_tokens(t, cvs)

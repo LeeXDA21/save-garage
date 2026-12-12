@@ -418,7 +418,7 @@ def terminology(code, loc, source_keys):
     cut = (lambda w: w.lower()) if code in NO_STEM else (lambda w: w.lower()[:max(4, len(w) - 3)])
     index = collections.defaultdict(list)
     for k in sorted(source_keys):
-        for w in set(x.lower().rstrip('s') for x in re.findall(r'[A-Za-z]{4,}', PH.sub(' ', k))):
+        for w in {x.lower().rstrip('s') for x in re.findall(r'[A-Za-z]{4,}', PH.sub(' ', k))}:
             index[w].append(k)
     out = []
     for term in sorted(k for k in loc.entries if re.fullmatch(r'[A-Z][a-z]{3,}', k)):

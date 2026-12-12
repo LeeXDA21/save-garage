@@ -89,7 +89,7 @@ class AllDiscovered(unittest.TestCase):
         q = 0xacc5c529                                            # Off-Road: 8 models, the reference reads 7
         out, _ = V.apply(veh_save(pages={q: 6}), {'count': 'all'})
         self.assertEqual(counter(out, q), 7)
-        offroad = dict((e[0], e[3]) for e in V.EXTRA_PAGES)['Off-Road Vehicles']
+        offroad = {e[0]: e[3] for e in V.EXTRA_PAGES}['Off-Road Vehicles']
         self.assertEqual(sum(1 for m in offroad if V.key_of(m) in listed(out)), 8)   # all 8 are listed
 
     def test_min_is_unchanged_and_stays_on_the_base_pages(self):

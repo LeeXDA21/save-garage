@@ -454,7 +454,7 @@ def main(argv):
     offered = list(BASE.values()) + [x['recipe'] for x in looks + standouts + called]
     mission = build_mission(V, VALL, args[1], offered, {d['model']: d for d in stock})
     keys = [(x['model'], x['key']) for x in looks + standouts + called + mission]
-    if len(set(k for _, k in keys) | {p for _, p in BASE} | set(gpv.BY_PRESET) | set(gpv.BY_KEY)) != \
+    if len({k for _, k in keys} | {p for _, p in BASE} | set(gpv.BY_PRESET) | set(gpv.BY_KEY)) != \
             len(keys) + len(BASE) + len(set(gpv.BY_PRESET) | set(gpv.BY_KEY)):
         raise SystemExit('a key offered twice')
     text = render(stock, looks, standouts, called, mission, left, police_spec())

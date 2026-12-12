@@ -240,7 +240,7 @@ class Corpus(unittest.TestCase):
                 self.assertEqual(vs.decode(x['code']), x['car'], (p, c['key']))
                 self.assertEqual([n for n in vs.notes(x['car']) if n['kind'] == 'livery_other'], [], (p, c['key']))
                 mh = int(x['model'], 16)
-                if not free or not set(int(w, 16) for w in x['car']['words']) & g._livery_words(mh):
+                if not free or not {int(w, 16) for w in x['car']['words']} & g._livery_words(mh):
                     continue
                 liveried += 1
                 out, log = g.apply(target, {'shared': [{'code': x['code'], 'spot': free[0]}], 'experimental': True})

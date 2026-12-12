@@ -174,7 +174,7 @@ def _state(t):
     ds, _ = mem[K_DISCOVERED]
     names = []
     for s, e in fl.elements(t, ds):
-        obj = dict((k, (vs, ve)) for k, vs, ve in fl.members(t, s))
+        obj = {k: (vs, ve) for k, vs, ve in fl.members(t, s)}
         vs, ve = obj['$data']
         names.append(int(t[vs + 1:ve - 1], 16) & fl.M32)
     rs, _ = mem[K_RECORDS]

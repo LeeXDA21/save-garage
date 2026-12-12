@@ -248,7 +248,7 @@ def shell_ok(build):
 
 def _names(v):
     return isinstance(v, list) and all(isinstance(n, str) and NAME_RE.fullmatch(n) and n.lower() not in ('python', 'build.json', 'data')
-                                       and n.rstrip(' .') == n for n in v) and len(set(n.lower() for n in v)) == len(v)
+                                       and n.rstrip(' .') == n for n in v) and len({n.lower() for n in v}) == len(v)
 
 
 def _bundle_names(v):

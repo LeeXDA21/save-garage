@@ -135,7 +135,7 @@ def _colours(set_part, parts, sets, pats):
 
 
 def _dept(req):
-    r = set(x & M32 for x in req)
+    r = {x & M32 for x in req}
     if set(NOOSE) <= r:
         return DEPT_NOOSE
     for t in req:

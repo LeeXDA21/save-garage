@@ -119,7 +119,7 @@ def main():
             raise SystemExit('%s has more than one kit slot' % NAME[sp])
         if slots:
             kitslot[sp] = next(iter(slots))
-    default_kits = set(k for c in base.values() for k in c) | {J(k) for k, v in gundata.ALL_RECIPES.items() if v[0] and isinstance(v[0], str) for k in [v[0]]}
+    default_kits = {k for c in base.values() for k in c} | {J(k) for k, v in gundata.ALL_RECIPES.items() if v[0] and isinstance(v[0], str) for k in [v[0]]}
     default_kits |= {v[0] for v in gundata.ALL_RECIPES.values() if isinstance(v[0], int)}
     for sp, its in specs.items():
         for it in its:
