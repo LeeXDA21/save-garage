@@ -1,5 +1,5 @@
 # Project LAZER | Story Mode aircraft and wheel investigation
-11 December 2026 · Unofficial research branch · Not tested on a console by this project.
+11 December 2026 · Initial source review. See the [12 December retail PS5 results](FLIGHT-TRIAL.md) for the tested parking route and airborne investigation.
 
 **No proven save-only correction.** A delivered LAZER and the working cheat aircraft are not equivalent evidence. The maintainer reports that the native cheat works on retail PS5. No paired native entity snapshot, screenshot attachment or cheat-created JSAV record was available to establish what changes. The saved record's ordered components match the editor recipe. That rules out truncation relative to that recipe, not a difference from Rockstar's native spawn.
 

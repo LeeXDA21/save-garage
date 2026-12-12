@@ -1,4 +1,8 @@
 # Verification
+12 December · 13 focused tests passed with no skips. From tests run `python -B -m unittest test_lazer_trial test_lazer_calls test_garage_aircraft_call.Synthetic`. The 142-slot comparison was not repeated.
+
+12 December 2026 · [Retail B flight](FLIGHT-TRIAL.md). On 48709df5 the generator reproduced the original private control, A, B and manifest in memory exactly. No console transfer. The synthetic test protects the B recipe independently from the player-reported outcome.
+
 Before edits: tests/test_garage_aircraft_call.py ran 11, 7 passed and 4 skipped. Full unittest discovery started before edits, completed during development: 5,402 run, 19 failures, 40 errors and 957 skips, 756.075 seconds. Not a clean baseline. Failures include Windows path handling, networking mocks, missing psutil, socket and file locks. No claim that every failure is unrelated.
 
 After installing declared dependencies into an isolated path and adding Node to PATH: 113 run, 87 passed, 26 skipped, zero failures or errors. Includes all seven new synthetic tests plus aircraft call, tracker, call messaging, game variants, trunk and wider call tests. JS syntax checked. No full post-change rerun. No console verification. The tests exercise the existing writer; the new report does not write saves.

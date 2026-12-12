@@ -1,6 +1,6 @@
 # PROJECT LAZER · parking and inventory trial
 
-**Experimental.** The question is whether a LAZER with its own catalogue identity can appear through ordinary safehouse parking and retain its pilot entries. A functional aircraft, clear parking space and persistence are all unverified. No change to the default writer or wheel.
+**Retail PS5 update, 12 December 2026.** [B appeared at Pegassi Residences and flew](FLIGHT-TRIAL.md). Both entries appeared on the ground. The aircraft wheel failed in flight. Persistence after a game-written reload remains unverified. Keep the original B recipe as the baseline.
 
 ## Retail PS5 procedure
 

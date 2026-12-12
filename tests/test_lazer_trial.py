@@ -23,6 +23,20 @@ class ParkingTrial(unittest.TestCase):
             'give': ['01c675fb'], 'ledger': False}})[0]
         cls.copies, cls.manifest = lt.trial(cls.base, SPOT)
 
+    def test_retail_b_recipe(self):
+        """Protect the save-side recipe flown on retail PS5. No runtime inference."""
+        result = g.read(self.copies['B-catalogue'])
+        report, = result['aircraftReports']
+        vehicle, = [v for v in result['vehicles'] if v['model'] == 'b39b0ae6']
+        self.assertEqual(vehicle['spotId'], '01c675fb:ambient:0')
+        self.assertEqual((report['assignedItem'], report['link'], report['spec']),
+                         ('97f01789', 'catalogue', 'dd5cc823'))
+        self.assertEqual((report['bits'], report['preset']), ('00000020', '00000000'))
+        self.assertEqual(report['trackers'], ['military'])
+        self.assertTrue(report['stockWords'])
+        self.assertEqual(report['wordCount'], 77)
+        self.assertEqual(report['savedInventory']['childCount'], 0)
+
     def test_only_identity_changes(self):
         self.assertEqual(self.copies['control'], self.base)
         a, b = [g.fl.Save(self.copies[k]) for k in ('A-proxy', 'B-catalogue')]

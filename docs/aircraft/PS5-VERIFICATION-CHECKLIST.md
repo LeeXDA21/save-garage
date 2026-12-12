@@ -1,4 +1,23 @@
 # Retail PS5 · one result per cell
+## 12 December 2026 · Pegassi Residences
+
+Player report. B is the catalogue parking trial. The cheat is a separate positive reference. The older A/E/G delivery matrix below has no new observations.
+
+| Observation | B-catalogue | Native cheat |
+|---|---|---|
+| Genuine registration and parking spawn | PASS | Not applicable |
+| Ground vehicle wheel | PASS | Not separately logged |
+| Missile and Machine Gun visible on ground | PASS | Not separately logged |
+| Take-off | PASS | Flight reported |
+| Airborne vehicle wheel | FAIL | Airborne functionality reported |
+| Automatic wanted level | None observed | Unknown |
+| Military tracker | Present | Unknown |
+| Entry selection and retention, landing recovery, reload | Not reported | Not reported |
+
+See [flight analysis and repeat protocol](FLIGHT-TRIAL.md). No new A-proxy parking result supplied.
+
+## Earlier delivery checklist
+
 Record PASS, FAIL, NOT TESTED or NOT APPLICABLE. Log build, driver, mission, location, controls, time, input device, slot and file digest separately. Keep the cheat reference in a disposable session, then fully quit. Start each delivery from its own untouched copy of the same baseline. Outside in open space, request the listed donor. Do not enter the car garage with the aircraft parked inside. Repeat trials in reverse order. Photograph the exact UI and note whether a selection disappears, resets, or remains but has no effect.
 
 |Check|Native cheat|A Banshee|E tracker removed|G Drafter|
