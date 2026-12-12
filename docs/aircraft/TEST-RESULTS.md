@@ -1,4 +1,7 @@
 # Verification
+
+12 December · [Scooter Bros and activation](SCOOTER-LIST.md) · Merged upstream v1.59.3. The focused Windows run passed 124 tests and skipped 26 across aircraft, activation, garage warnings, Cloudflare, routing, download, colour and hair suites. The fake curl download now honours cwd on Windows. No real encryption was requested. C and D still differ only by ItemId.
+
 12 December stationary trial · 15 focused tests passed, including both hash variants of each motion input. The hardware report confirms repeated stationary engine-on passes. The trigger at first roll remains unresolved.
 
 12 December follow-up · 14 focused tests passed with no skips using the command below, including separation of engine toggling and motion in the direct-call index. The [revised hardware record](PS5-VERIFICATION-CHECKLIST.md) supersedes the initial ground pass.

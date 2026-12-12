@@ -1,5 +1,7 @@
 # PROJECT LAZER · ground to flight on retail PS5
 
+**Later observation** — Movement with the vehicle wheel still visible was confirmed. The switch coincided with personal vehicle activation and Vitello replacement. See [Scooter Bros testing](SCOOTER-LIST.md) for the revised interpretation. The motion evidence below is historical.
+
 12 December 2026 · Offline Story Mode · Player-reported observations
 
 **The failure starts on the ground.** The genuine aircraft appeared at Pegassi Residences (editor label Billionaire penthouse, exterior spot `01c675fb:ambient:0`). On first entry with the engine off, the vehicle wheel showed Missile and Machine Gun. With the engine on and the jet starting to move, the ordinary wheel appeared. Switching the engine back off and exiting and re-entering did not restore the vehicle wheel. Take-off succeeded and the airborne failure was also reported. No automatic wanted level was observed and the military tracker remained installed. The cheat aircraft reportedly supports airborne use. The same ground sequence on the cheat, game build, input mode, ground selection and post-save reload are unreported.
