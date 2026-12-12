@@ -1,4 +1,6 @@
 # Verification
+12 December stationary trial · 15 focused tests passed, including both hash variants of each motion input. The hardware report confirms repeated stationary engine-on passes. The trigger at first roll remains unresolved.
+
 12 December follow-up · 14 focused tests passed with no skips using the command below, including separation of engine toggling and motion in the direct-call index. The [revised hardware record](PS5-VERIFICATION-CHECKLIST.md) supersedes the initial ground pass.
 
 12 December · 13 focused tests passed with no skips. From tests run `python -B -m unittest test_lazer_trial test_lazer_calls test_garage_aircraft_call.Synthetic`. The 142-slot comparison was not repeated.

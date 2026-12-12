@@ -8,8 +8,10 @@ Player report. B is the catalogue parking trial. The cheat is a separate positiv
 | Genuine registration and parking spawn | PASS | Not applicable |
 | Initial entry, engine off, vehicle wheel | PASS | Not separately logged |
 | Missile and Machine Gun visible on initial entry | PASS | Not separately logged |
-| Engine running before first movement | Not isolated | Not separately logged |
-| Engine on and starting to move | FAIL, ordinary wheel | Not separately logged |
+| Engine running before first movement | PASS repeatedly, vehicle wheel | Not separately logged |
+| First movement | Ordinary wheel observed around first roll, exact trigger unresolved | Not separately logged |
+| Throttle input with no displacement | Not isolated | Not separately logged |
+| Rolling without throttle input | Not isolated | Not separately logged |
 | Engine switched off again | FAIL, ordinary wheel | Not separately logged |
 | Exit and re-enter same aircraft | FAIL, ordinary wheel | Not separately logged |
 | Take-off | PASS | Flight reported |

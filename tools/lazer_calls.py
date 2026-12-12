@@ -15,6 +15,8 @@ TARGETS = {
     'F863094301664992': 'disableControl', 'B9DE77E58B70307F': 'layout',
 }
 GROUND = {
+    '6A8DA5B50C5DE432': 'pressed', 'E224B6D0A7FBE8EF': 'justPressed',
+    'ACD84A9C13C36472': 'controlNormal', '0C7788229B711C18': 'released',
     'DDD5FF1AB18934A8': 'occupiedSeat', 'D86446245C11B5F8': 'pedInVehicle',
     'D33613CFE552CF8A': 'engineRunning', '3465D18749B305EB': 'engineSet',
     '8CECADBE873CCEE5': 'stopped', '5ACC207E04945AEF': 'speed',
@@ -24,6 +26,14 @@ GROUND = {
 TARGETS.update(GROUND)
 CORE = {'capability', 'entries', 'item', 'current', 'select'} | set(GROUND.values())
 INPUTS = {'584ccc0e', 'ac4bd4f1', '24e94299', '11688409', 'be5c3737', 'c0d874e5'}
+# Exact-case and lowercase JOAAT candidates. A literal alone cannot establish an active binding.
+MOTION_INPUTS = {
+    'PLANE_THROTTLE_UP': ('65e3ba73', '0a51c67e'), 'PLANE_THROTTLE_DOWN': ('c133ef82', '658c5d4e'),
+    'FLY_THROTTLE_UP': ('ce160df3', '7232bab3'), 'FLY_THROTTLE_DOWN': ('07bfd1b1', '084dff95'),
+    'ACCELERATE': ('02dc27ec', '5b9fd4e2'), 'BRAKE': ('3217e4bd', '6e1f639b'),
+    'HANDBRAKE': ('0c1c2a6c', '65d24c98'),
+}
+INPUTS.update(key for pair in MOTION_INPUTS.values() for key in pair)
 BRANCHES = {'f3f50cf3': 'vehicleweapons', '803e392c': 'weapons'}
 HEADER = re.compile(r'^(?:var\d*|void) func_([0-9a-f]+)\(')
 CALL = re.compile(r'\b(?:m([0-9a-f]{8})::)?func_([0-9a-f]+)\(')

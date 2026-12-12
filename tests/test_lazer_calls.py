@@ -9,6 +9,14 @@ import lazer_calls as trace
 
 
 class FlightTrace(unittest.TestCase):
+    def test_motion_literals(self):
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'engine'))
+        import garage
+        for suffix, pair in trace.MOTION_INPUTS.items():
+            name = 'INPUT_VEH_' + suffix
+            self.assertEqual(pair, tuple(garage.fl.hexid(garage.J(s)) for s in (name, name.lower())))
+            self.assertTrue(set(pair) <= trace.INPUTS)
+
     def test_engine_and_motion_are_separate(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
