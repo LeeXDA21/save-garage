@@ -74,7 +74,9 @@ class FakeG:
         return a
 
 
-def ok(body=SAMPLE):
+def ok(body=None):
+    if body is None:
+        body = SAMPLE
     return 200, {'content-type': 'application/json'}, json.dumps(body).encode()
 
 

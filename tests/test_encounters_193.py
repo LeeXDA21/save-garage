@@ -38,7 +38,9 @@ def arr(kind, xs):
     return {'$content': kind, '$data': list(xs)}
 
 
-def cooldowns(records=RECORDS, engagement=True):
+def cooldowns(records=None, engagement=True):
+    if records is None:
+        records = RECORDS
     p = {fl.key(0xc7328abf): {fl.key(0x98874c72): arr('int_array', [443564920]), E.K_EXPIRE: arr('int_array', [2944576])},
          E.K_FC: {E.K_NAMES: arr('int_array', [r[0] for r in records]), E.K_EXPIRE: arr('int_array', [r[1] for r in records]),
                   E.K_VAR: arr('char_array', [r[2] for r in records]), E.K_CAT: arr('char_array', [r[3] for r in records])}}
@@ -49,7 +51,9 @@ def cooldowns(records=RECORDS, engagement=True):
     return synth.code_section(E.SEC, p)
 
 
-def save(records=RECORDS, engagement=True):
+def save(records=None, engagement=True):
+    if records is None:
+        records = RECORDS
     return synth.container([(money.SEC_STAT, synth.stats_section([('int32', 'completionstate', 'x', fl.STORY, 1)])),
                             (E.SEC, cooldowns(records, engagement))])
 

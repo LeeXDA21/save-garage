@@ -275,7 +275,9 @@ class Frames(Folder):
             with self.subTest(hello):
                 received = []
 
-                def script(peer, hello=hello):
+                def script(peer, hello=None):
+                    if hello is None:
+                        hello = hello
                     peer.send(hello)
                     try:                                    # the client sends no job and no input, and hangs up
                         while True:
@@ -292,7 +294,9 @@ class Frames(Folder):
         for msg in ({'type': 'file_request'}, {'type': 'log', 'msg': 'wrong job'}, {'type': 'result_start', 'size': 10},
                     {'type': 'status', 'status': 'done'}, {'type': 'other'}):
             with self.subTest(msg['type']):
-                def script(peer, msg=msg):
+                def script(peer, msg=None):
+                    if msg is None:
+                        msg = msg
                     peer.begin()
                     peer.send(dict(msg, job_id='not-this-job'))
                     peer.wait_for_close()
@@ -326,7 +330,9 @@ class Frames(Folder):
                              'unexpected job status'), ({'type': 'status', 'status': 'done'}, 'without a complete result'),
                              ({'type': 'log', 'msg': 5}, 'invalid log frame')):
             with self.subTest(msg):
-                def script(peer, msg=msg):
+                def script(peer, msg=None):
+                    if msg is None:
+                        msg = msg
                     job = peer.begin()
                     peer.send(dict(msg, job_id=job['id']))
                     peer.wait_for_close()
