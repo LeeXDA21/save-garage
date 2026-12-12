@@ -276,6 +276,35 @@ class SameSessionTrunkEdit(unittest.TestCase):
         car2, = [c for c in g.read(out2)['vehicles'] if c['model'] == fl.hexid(YOUGA2)]
         self.assertEqual((car2['trunk']['size'], len(car2['trunk']['slots'])), (10, 1))
 
+    def test_sixteen_bags_on_an_existing_or_new_furia(self):
+        model = fl.hexid(J('furia'))
+        stock, _ = g.apply(self.base, {'add': [{'model': model}]})
+        data = g.read(stock)
+        car, = [v for v in data['vehicles'] if v['model'] == model]
+        self.assertEqual(car['trunk']['size'], 2)
+        self.assertEqual(data['trunkCatalog']['sizes'], [0, 2, 4, 6, 10, 16])
+        slots = [{'slotIndex': i, 'item': BAG, 'contents': [{'item': BILLS, 'qty': i + 1}]} for i in range(16)]
+        edit = {'size': 16, 'slots': slots}
+        for b, choice in ((stock, {'trunks': [dict(edit, guid=car['guid'])]}),
+                          (self.base, {'add': [{'model': model, 'trunkEdit': edit}]})):
+            out, _ = g.apply(b, choice)
+            tr, = [v['trunk'] for v in g.read(out)['vehicles'] if v['model'] == model]
+            self.assertEqual((tr['size'], tr['item']), (16, '700fbc49'))
+            self.assertEqual([(s['slotIndex'], s['item'], s['contents'][0]['item'], s['contents'][0]['qty'])
+                              for s in tr['slots']], [(i, BAG, BILLS, i + 1) for i in range(16)])
+
+    def test_sixteen_slots_respect_the_trunk_size(self):
+        out, _ = g.apply(self.base, {'add': [{'model': fl.hexid(YOUGA2)}]})
+        van, = [v for v in g.read(out)['vehicles'] if v['model'] == fl.hexid(YOUGA2)]
+        for size, index in ((16, 16), (10, 10), (None, 10)):
+            edit = {'guid': van['guid'], 'size': size, 'slots': [{'slotIndex': index, 'item': BAG}]}
+            with self.assertRaisesRegex(fl.FeatureError, 'bad_request'):
+                g.apply(out, {'trunks': [edit]})
+        guid = van['guid']
+        full, _ = g.apply(out, {'trunks': [{'guid': guid, 'size': 16, 'slots': [{'slotIndex': 15, 'item': BAG}]}]})
+        with self.assertRaisesRegex(fl.FeatureError, 'bad_request'):
+            g.apply(full, {'trunks': [{'guid': guid, 'size': 10}]})
+
     def test_a_trunks_entry_for_a_car_added_earlier_in_the_session(self):
         out, _ = g.apply(self.base, {'add': [{'model': fl.hexid(THRAX)}]})
         car, = [c for c in g.read(out)['vehicles'] if c['model'] == fl.hexid(THRAX)]
