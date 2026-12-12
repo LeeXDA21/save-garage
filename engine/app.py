@@ -2942,7 +2942,9 @@ def load_slot(sess, name, enc_path, backend=None, progress=True, report=None):
         refused = []
         say({'try': n, 'tries': DECRYPT_TRIES})
 
-        def check(path, refused=refused):
+        def check(path, refused=None):
+            if refused is None:
+                refused = refused
             problem = copy_problem(name, Path(path))       # its extract_marker is there until decrypt_now is done
             if problem:
                 refused.append(problem)

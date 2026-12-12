@@ -57,7 +57,11 @@ BASE_CMDS = [(0x80c53aad, 1, 0), (0x377f0001, 3, 0), (0x37800000, 1, 136), (0x7f
 BASE_NODES = [0x80000001, 0x00000005, 0x377f9000, 0x37a79549, 0x7ffffff0]
 
 
-def save(cmds=BASE_CMDS, nodes=BASE_NODES + [RAUL], ch=(4, 3), records=(HEAVY, PHOTO, 0x0aabbf63)):
+def save(cmds=None, nodes=None, ch=(4, 3), records=(HEAVY, PHOTO, 0x0aabbf63)):
+    if cmds is None:
+        cmds = BASE_CMDS
+    if nodes is None:
+        nodes = BASE_NODES + [RAUL]
     secs = [(fl.STATS, synth.stats_section([('int32', 'numworkoutscompleted', 0, 'story000', 3)])),
             (socialposts.SEC_TAGS, tags_section(*ch)),
             (F.SEC, flow_section(cmds, nodes)),

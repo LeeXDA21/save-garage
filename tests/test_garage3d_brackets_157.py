@@ -90,7 +90,9 @@ const names = a => (a?.files || a || []).map(f => f.src.url.replace(base, '').re
 """ % (A, B)
 
 
-def run(src, body, sample=SAMPLE):
+def run(src, body, sample=None):
+    if sample is None:
+        sample = SAMPLE
     script = "const G = await import(%s);\nconst M = %s;\n%s%s" % (json.dumps(src), json.dumps(sample), PRELUDE, body)
     r = nodescript.run(['node', '--input-type=module', '-e', script], capture_output=True, text=True, timeout=60)
     if r.returncode:

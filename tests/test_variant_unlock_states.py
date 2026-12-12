@@ -53,7 +53,11 @@ LISTS_A = [(0x11111111, 15), (K17, 0), (POLYMER, 0), (DONNIE, 18), (0x22222222, 
 LISTS_B = [(BONUS, 1), (POLYMER_KIT, 0), (PETE, 0), (0x33333333, 9)]
 
 
-def with_lists(b, a=LISTS_A, bb=LISTS_B, extra=()):
+def with_lists(b, a=None, bb=None, extra=()):
+    if a is None:
+        a = LISTS_A
+    if bb is None:
+        bb = LISTS_B
     s = fl.Save(b)
     secs = [(e[0], t) for e, t in zip(s.ents, s.secs)]
     secs += [(A, unlock_section(A, 0, a)), (B, unlock_section(B, 1, bb)), (C, unlock_section(C, 2, [])),

@@ -84,8 +84,10 @@ class Peer:
         except OSError:
             pass
 
-    def begin(self, hello=HELLO):
+    def begin(self, hello=None):
         """Greet, and take the job: its frame."""
+        if hello is None:
+            hello = HELLO
         self.send(hello)
         return self.message()
 

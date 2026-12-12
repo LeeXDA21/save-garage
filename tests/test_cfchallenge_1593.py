@@ -15,7 +15,9 @@ CF = {'content-type': 'text/html; charset=UTF-8', 'cf-mitigated': 'challenge', '
 
 
 class Challenge(unittest.TestCase):
-    def g(self, status=403, headers=CF, body=PAGE):
+    def g(self, status=403, headers=None, body=PAGE):
+        if headers is None:
+            headers = CF
         g = garlic.Garlic.__new__(garlic.Garlic)
         g.key, g.refused_key, g.limited_until, g.server = 'k', None, 0.0, 'https://garlicsaves.com'
         g._curl = lambda *a, **k: (status, dict(headers), body)

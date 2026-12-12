@@ -32,7 +32,9 @@ def code(fn):
     return None
 
 
-def odd_save(slot=ODD, kits=UNKNOWN_KITS, flag=0):
+def odd_save(slot=ODD, kits=None, flag=0):
+    if kits is None:
+        kits = UNKNOWN_KITS
     over = T.own_outfit()
     over[slot] = (kits, 0, flag)
     return T.save(lucia=over, lucia_owned=T.OWN)
