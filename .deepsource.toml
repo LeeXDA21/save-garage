@@ -1,1 +1,54 @@
 version = 1
+
+test_patterns = ["tests/**"]
+
+# Keep the locally adapted Python code in vendor/poc and the generators in tools.
+exclude_patterns = [
+  "ui/vendor/**",
+
+  # Generated UI data
+  "ui/art/pictures.js",
+  "ui/sharecode2-data.js",
+  "ui/wardrobe/viewer-stances.js",
+
+  # Large generated game catalogues and lookup tables
+  "engine/charlookscache.py",
+  "engine/charlooksnpc.py",
+  "engine/charlooksworn.py",
+  "engine/gamenames.py",
+  "engine/gamewardrobeitems.py",
+  "engine/garagedata.py",
+  "engine/garagemods.py",
+  "engine/garagepolicevariants.py",
+  "engine/garagestock.py",
+  "engine/garagevariants.py",
+  "engine/garmentfamilies.py",
+  "engine/garmentnames.py",
+  "engine/garmentnames_i18n.py",
+  "engine/itemcatalog.py",
+  "engine/mm_gmods154.py",
+  "engine/outfitdata.py",
+  "engine/sharecode2_data.py",
+  "engine/standoutdata.py",
+  "engine/textlabels.py",
+  "engine/vehicleshare_data.py",
+]
+
+[[analyzers]]
+name = "python"
+enabled = true
+
+  [analyzers.meta]
+  runtime_version = "3.x.x"
+
+[[analyzers]]
+name = "javascript"
+enabled = true
+
+  [analyzers.meta]
+  environment = ["browser", "nodejs"]
+  module_system = "es-modules"
+
+[[analyzers]]
+name = "shell"
+enabled = true
