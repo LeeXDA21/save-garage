@@ -6,15 +6,19 @@ Player report. B is the catalogue parking trial. The cheat is a separate positiv
 | Observation | B-catalogue | Native cheat |
 |---|---|---|
 | Genuine registration and parking spawn | PASS | Not applicable |
-| Ground vehicle wheel | PASS | Not separately logged |
-| Missile and Machine Gun visible on ground | PASS | Not separately logged |
+| Initial entry, engine off, vehicle wheel | PASS | Not separately logged |
+| Missile and Machine Gun visible on initial entry | PASS | Not separately logged |
+| Engine running before first movement | Not isolated | Not separately logged |
+| Engine on and starting to move | FAIL, ordinary wheel | Not separately logged |
+| Engine switched off again | FAIL, ordinary wheel | Not separately logged |
+| Exit and re-enter same aircraft | FAIL, ordinary wheel | Not separately logged |
 | Take-off | PASS | Flight reported |
 | Airborne vehicle wheel | FAIL | Airborne functionality reported |
 | Automatic wanted level | None observed | Unknown |
 | Military tracker | Present | Unknown |
 | Entry selection and retention, landing recovery, reload | Not reported | Not reported |
 
-See [flight analysis and repeat protocol](FLIGHT-TRIAL.md). No new A-proxy parking result supplied.
+See [ground transition and repeat protocol](FLIGHT-TRIAL.md). No new A-proxy parking result supplied. Re-entry and a fresh load are separate tests.
 
 ## Earlier delivery checklist
 

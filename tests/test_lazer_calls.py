@@ -9,6 +9,17 @@ import lazer_calls as trace
 
 
 class FlightTrace(unittest.TestCase):
+    def test_engine_and_motion_are_separate(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'prog8_aaaaaaaa.c').write_text(
+                'void func_a()\n0x3465D18749B305EB(v, 0xD33613CFE552CF8A(v) == 0, 1, 0);\n'
+                'var func_b()\n0x5ACC207E04945AEF(v);\nfunc_c();\n'
+                'var func_c()\n0x73ECAFC5B85FCEBB(v);\n')
+            rows = trace.index(root)['functions']
+        self.assertEqual(rows['aaaaaaaa:a']['hits'], [(2, 'engineSet'), (2, 'engineRunning')])
+        self.assertEqual(rows['aaaaaaaa:c']['upstream'], {'aaaaaaaa:b': [1, [(4, 'speed')]]})
+
     def test_menu_identifiers(self):
         sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'engine'))
         import garage

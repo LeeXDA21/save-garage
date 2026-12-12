@@ -1,4 +1,6 @@
 # Verification
+12 December follow-up · 14 focused tests passed with no skips using the command below, including separation of engine toggling and motion in the direct-call index. The [revised hardware record](PS5-VERIFICATION-CHECKLIST.md) supersedes the initial ground pass.
+
 12 December · 13 focused tests passed with no skips. From tests run `python -B -m unittest test_lazer_trial test_lazer_calls test_garage_aircraft_call.Synthetic`. The 142-slot comparison was not repeated.
 
 12 December 2026 · [Retail B flight](FLIGHT-TRIAL.md). On 48709df5 the generator reproduced the original private control, A, B and manifest in memory exactly. No console transfer. The synthetic test protects the B recipe independently from the player-reported outcome.

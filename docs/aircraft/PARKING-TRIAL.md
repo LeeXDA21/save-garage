@@ -1,6 +1,6 @@
 # PROJECT LAZER · parking and inventory trial
 
-**Retail PS5 update, 12 December 2026.** [B appeared at Pegassi Residences and flew](FLIGHT-TRIAL.md). Both entries appeared on the ground. The aircraft wheel failed in flight. Persistence after a game-written reload remains unverified. Keep the original B recipe as the baseline.
+**Retail PS5 update, 12 December 2026.** [B appeared at Pegassi Residences and flew](FLIGHT-TRIAL.md). Both entries appeared before engine start. By first movement the ordinary wheel appeared and persisted after shutdown and re-entry. Persistence after a game-written reload remains unverified. Keep the original B recipe as the baseline.
 
 ## Retail PS5 procedure
 

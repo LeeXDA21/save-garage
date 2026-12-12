@@ -14,7 +14,15 @@ TARGETS = {
     '6CAB093019D8AB2F': 'driverIndex', '8F49AC9944BF22DD': 'seatOccupant',
     'F863094301664992': 'disableControl', 'B9DE77E58B70307F': 'layout',
 }
-CORE = {'capability', 'entries', 'item', 'current', 'select'}
+GROUND = {
+    'DDD5FF1AB18934A8': 'occupiedSeat', 'D86446245C11B5F8': 'pedInVehicle',
+    'D33613CFE552CF8A': 'engineRunning', '3465D18749B305EB': 'engineSet',
+    '8CECADBE873CCEE5': 'stopped', '5ACC207E04945AEF': 'speed',
+    '95BE623A0D24F67E': 'speedVector', '27306B56B7FA2D4E': 'velocity',
+    '33E332430C7D36D3': 'transportFlagRead', 'D9CCAFF54577E7DE': 'transportFlagWrite',
+}
+TARGETS.update(GROUND)
+CORE = {'capability', 'entries', 'item', 'current', 'select'} | set(GROUND.values())
 INPUTS = {'584ccc0e', 'ac4bd4f1', '24e94299', '11688409', 'be5c3737', 'c0d874e5'}
 BRANCHES = {'f3f50cf3': 'vehicleweapons', '803e392c': 'weapons'}
 HEADER = re.compile(r'^(?:var\d*|void) func_([0-9a-f]+)\(')
