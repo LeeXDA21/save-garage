@@ -114,10 +114,10 @@ class SwappedLooks(unittest.TestCase):
                 self.assertIn(o['src'], ('both', 'game'), o['id'])
 
     def test_offered_alternatives(self):
-        andy = dict((p[0], p[3]) for p in N.SWAPPED_LOOKS[0][2])
+        andy = {p[0]: p[3] for p in N.SWAPPED_LOOKS[0][2]}
         self.assertEqual(len(andy['cc8f05f5']), 4)                 # the tie-front shirt in the shops' 4 colours
-        vicki = dict((p[0], p[3]) for p in N.SWAPPED_LOOKS[2][2])
+        vicki = {p[0]: p[3] for p in N.SWAPPED_LOOKS[2][2]}
         self.assertIn('0ecebfac', vicki['2bef8f94'])               # Wedge Buckle Strap Sandals (White Leather)
-        beach = dict((p[0], (p[1], p[3])) for p in N.SWAPPED_LOOKS[4][2])
+        beach = {p[0]: (p[1], p[3]) for p in N.SWAPPED_LOOKS[4][2]}
         self.assertEqual(beach['67af8a89'], ('shoessandals_fr1_001', []))   # the pink wedges: an NPC-only model, not the Wedge Buckle sandals
         self.assertIn('8190efb9', beach['8b902ec1'][1])            # the gold cuff: Chunky Cuff Bangle (Gold)

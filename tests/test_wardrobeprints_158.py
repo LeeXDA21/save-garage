@@ -97,7 +97,7 @@ class NeutralMood(unittest.TestCase):
 
     def test_moods_still_differ(self):
         out = node('const L = await import(%s); console.log(JSON.stringify(Object.fromEntries(Object.entries(L.RIGS).map(([k, r]) => [k, r.exposure]))));' % LIGHTING)
-        self.assertEqual(len(set(json.dumps(v) for v in out.values())) > 1, True)
+        self.assertEqual(len({json.dumps(v) for v in out.values()}) > 1, True)
         self.assertTrue(all(0.5 <= v <= 2 for v in out.values()))
 
 

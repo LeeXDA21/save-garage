@@ -91,8 +91,8 @@ class MudClubStall(unittest.TestCase):
     def test_left_out_of_unlock_all_clothing_by_default(self):
         stall = {int(h, 16) for who in ('lucia', 'jason') for h in G.STORY['mudstall'][who].split()}
         for who in ('lucia', 'jason'):
-            self.assertFalse(stall & set(int(i, 16) if isinstance(i, str) else i for i in items.clothing_ids(who, story=False)))
-            self.assertTrue(stall & set(int(i, 16) if isinstance(i, str) else i for i in items.clothing_ids(who, story=True)))
+            self.assertFalse(stall & {int(i, 16) if isinstance(i, str) else i for i in items.clothing_ids(who, story=False)})
+            self.assertTrue(stall & {int(i, 16) if isinstance(i, str) else i for i in items.clothing_ids(who, story=True)})
 
 
 class CreditCheckMasks(unittest.TestCase):

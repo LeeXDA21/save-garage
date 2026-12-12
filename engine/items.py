@@ -740,7 +740,7 @@ def _edit(t, nth, inv, values, new_parents, new_items, history):
         elif k in LISTS and values.get(LISTS.index(k) + 1):
             cols = values[LISTS.index(k) + 1]
             cm = fl.members(t, vs)
-            if set(c for c, _, _ in cm) != set(cols):
+            if {c for c, _, _ in cm} != set(cols):
                 raise fl.FeatureError('items_layout')
             for ck, cvs, cve in reversed(cm):
                 t = _append_column(t, cvs, [_token(v) for v in cols[ck]])

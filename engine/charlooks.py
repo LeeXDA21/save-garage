@@ -954,7 +954,7 @@ def worn_for(who, kits, choice):
         drop |= {k for k, _ in kits if look_group(who, k, p) is None}    # her clothes there: the look's outfit instead
     new = [(k, s) for k, s in kits if k not in drop]
     have = {k for k, _ in new}
-    out = set(k for k, _ in p['outfit'])
+    out = {k for k, _ in p['outfit']}
     grp = ({k: g for g in GROUPS for k, _ in p[g]}.get if p.get('community') else _PRESET_KITS.get)   # a community look: its own
     new += [tuple(x) for x in p['worn'] if x[0] not in have
             and (('outfit' in parts) if x[0] in out else grp(x[0]) in groups)]

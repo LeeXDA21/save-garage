@@ -193,7 +193,7 @@ def _plan(gun, removes, reset, uses=()):
     reset a bool. FeatureError not_offered for a pick that can't be taken out (NEVER REMOVED), or put in use when it is
     taken out in the same edit."""
     st = gun.st
-    eq = dict((r['guid'], st.eq.get(r['guid'])) for k in gun.kits for r in gun.tree(k))
+    eq = {r['guid']: st.eq.get(r['guid']) for k in gun.kits for r in gun.tree(k)}
     drop, touched = {}, set()                            # touched: kit guids whose rows changed (each slot refitted)
     in_use_gone = False
 
