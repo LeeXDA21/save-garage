@@ -182,6 +182,22 @@ eval(take('  const gaDraft =', '  // a plate as read()') + take('  const gaCallO
   assert.ok(!gaCallSelect(gaIndex(), 's:x', a).includes('<select'));
   const html = gaCallSelect(gaIndex(), 's:x', {...a, slotModel: '66666666'});
   assert.ok(html.includes('<option value="66666666" selected>Comet</option>') && html.includes('data-ga-call-slot="s:x"'));
+  assert.ok(html.includes('value="catalogue"'));
+  const jet = {...a, slotModel: 'c1e908d2', spot: '01c675fb:ambient:0'};
+  gaLazerCatalogue(jet);
+  assert.equal(jet.slotModel, undefined);
+  assert.ok(jet.noCall && gaCallSelect(gaIndex(), 's:x', jet).includes('97F01789'));
+  assert.ok(gaCallWarn('', gaIndex(), jet).includes('exterior'));
+  const own = {experimental: true, add: [{model: jet.model, spot: jet.spot, record: 'donor'}]};
+  const restored = {};
+  gaMerge(restored, own, true);
+  assert.ok(Object.values(restored.garage.add)[0].noCall);
+  assert.deepEqual(gaEdit(restored.garage), own);
+  for (const other of [{...jet, model: '66666666'}, {...jet, standout: '11223344'}]) {
+    other.slotModel = 'c1e908d2';
+    gaLazerCatalogue(other);
+    assert.equal(other.slotModel, 'c1e908d2');
+  }
   assert.ok(gaCalledAs({modded: true, slotModel: 'Banshee'}).includes('>Called as Banshee<'));
   assert.equal(gaCalledAs({modded: false, slotModel: null}), '');
 `);

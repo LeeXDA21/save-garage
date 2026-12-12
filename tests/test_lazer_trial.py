@@ -9,12 +9,48 @@ import test_garage_aircraft_call as call
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 import lazer_trial as lt  # noqa: E402
+import lazer_activation as activation  # noqa: E402
 
 g = lt.g
 SPOT = '01c675fb:ambient:0'
 
 
 class ParkingTrial(unittest.TestCase):
+    def test_registration_isolated(self):
+        data = self.copies['B-catalogue']
+        variants, manifest = lt.registration_trials(data, SPOT)
+        self.assertEqual(variants['B-shared'], data)
+        for name, owner in [('jason', 0x072b3ff4), ('lucia', 0xd058819f)]:
+            out = variants['owner-' + name]
+            self.assertEqual(manifest['replacements'][name], g._s32(owner))
+            self.assertEqual(g.fl.Save(data).text(g.SEC_VEH), g.fl.Save(out).text(g.SEC_VEH))
+            self.assertEqual(lt.inventory(g.fl.Save(out))[g.K_VEH][g.V_OWNER]['$data'], [g._s32(owner)])
+            with self.assertRaises(ValueError):
+                lt.registration_trials(out, SPOT)
+        for source in [self.base, self.copies['A-proxy']]:
+            with self.assertRaises(ValueError):
+                lt.registration_trials(source, SPOT)
+
+    def test_tracking_comparison(self):
+        data = self.copies['B-catalogue']
+        serial = lt.inventory(g.fl.Save(data))[g.K_VEH][g.V_SERIAL]['$data'][0]
+
+        def fixture(active):
+            save = g.fl.Save(data)
+            wrap = {k: [{g.K_TRACK_SERIAL: serial}] if active else []
+                    for k in (g.K_TRACK_PERSONAL, g.K_TRACK_WORLD, g.K_TRACK_LAST)}
+            doc = {g.SCRIPT: {g.fl.key(g.SEC_TRACK): {g.K_TRACK_WRAP: wrap}}}
+            return call.synth.container([(e[0], t) for e, t in zip(save.ents, save.secs)
+                                         if e[0] != g.SEC_TRACK] + [(g.SEC_TRACK, json.dumps(doc).encode())])
+
+        entry, = activation.compare(fixture(False), fixture(True))
+        self.assertEqual(entry['before']['personal'], [])
+        self.assertEqual(entry['after']['personal'], [0])
+        self.assertEqual(entry['after']['world'], [0])
+        self.assertEqual(entry['after']['lastDriven'], [0])
+        self.assertFalse(entry['childrenChanged'] or entry['orderedPartsChanged'])
+        self.assertNotIn(str(serial), json.dumps(entry))
+
     @classmethod
     def setUpClass(cls):
         fixture = call.Synthetic()

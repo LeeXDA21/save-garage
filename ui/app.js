@@ -12236,6 +12236,8 @@
       gaPut(g, {model: m, ...(a.edition ? {edition: true} : {}), ...(a.spot ? {spot: String(a.spot)} : {}), ...(a.record ? {record: a.record === 'donor' ? 'donor' : 'none'} : {}),
         // an edit that went in "Without a car record" with Experimental keeps it (gaTidy gives other such picks their record, #196)
         ...(a.record === 'none' && !a.edition && e.experimental === true ? {recordChosen: true} : {}),
+        // A catalogue LAZER has no proxy in the saved edit. Keep gaTidy from assigning one on reload.
+        ...(m === 'b39b0ae6' && e.experimental === true && !a.slotModel && !a.standout && a.record === 'donor' ? {noCall: true} : {}),
         ...(pl && !pl.error ? {plate: gaPlateText(pl.l, pl.r)} : {}), ...(a.police === true && !a.edition ? {police: true, record: 'donor'} : {}),
         ...(a.police === true && !a.edition && /^[0-9a-f]{8}$/.test(String(a.variant || '')) ? {variant: String(a.variant)} : {}),
         ...(a.standout && a.police !== true && !a.edition && /^[0-9a-f]{8}$/.test(String(a.standout)) ? {standout: String(a.standout), record: 'donor'} : {}),
@@ -14696,15 +14698,26 @@
   const GA_CALL_OFF = 'Without Call it with ScooterBrothers, a plane, helicopter or military vehicle parked in a garage doesn’t show in ScooterBrothers, and it can clip and explode inside the garage.';
   const GA_CALL_DUP = 'You already have this road car, or another vehicle is called as it, so ScooterBrothers may show two cars with this name. Pick a road car you don’t own.';
   const GA_SPECIAL_CALL = 'Call these from a wide open area, such as a field or an empty car park, away from traffic: they are very large. If the game crashes when one is delivered, remove it under Your garages and tell us your console and where you called it.';
+  function gaLazerCatalogue(a) {
+    if (a?.model !== 'b39b0ae6' || a.standout || a.edition || a.police || a.policeSpec) return;
+    delete a.slotModel;
+    a.noCall = true;
+    a.record = 'donor';
+  }
   function gaCallSelect(X, key, a) {
     const box = `<label class="ga-sel ga-call" for="ga-call-${a.uid}"><input type="checkbox" id="ga-call-${a.uid}" data-ga-call="${esc(key)}"${a.slotModel ? ' checked' : ''}><span>Call it with ScooterBrothers (experimental)</span></label>`;
     const wide = X.byId.get(a.model)?.callableExp ? `<p class="note warn ga-call-note ga-call-wide">${PM_BADGE} ${esc(T(GA_CALL_WIDE))}</p>` : '';
-    if (!a.slotModel) return box + wide;
+    const lazer = a.model === 'b39b0ae6' && !a.standout;
+    if (!a.slotModel) return box + wide + (lazer && a.record === 'donor'
+      ? '<span class="ga-sel">P-996 LAZER · Genuine catalogue item (97F01789)</span>' : '');
     const opts = X.models.filter(m => m.slotCar).map(m => `<option value="${esc(m.model)}"${m.model === a.slotModel ? ' selected' : ''}>${esc(m.label || m.name)}</option>`).join('');
-    return `${box}${wide}<label class="ga-sel" for="ga-calls-${a.uid}"><span>Road car’s slot</span><select id="ga-calls-${a.uid}" data-ga-call-slot="${esc(key)}">${opts}</select></label>${gaArmedBox(X, key, a)}`;
+    const own = lazer ? '<option value="catalogue">P-996 LAZER · Genuine catalogue item (parking only)</option>' : '';
+    return `${box}${wide}<label class="ga-sel" for="ga-calls-${a.uid}"><span>${lazer ? 'Inventory listing' : 'Road car’s slot'}</span><select id="ga-calls-${a.uid}" data-ga-call-slot="${esc(key)}">${own}${opts}</select></label>${gaArmedBox(X, key, a)}`;
   }
   // the line under a callable pick: why to call it when the box is off, or that the road car's name is taken
-  const gaCallWarn = (file, X, a) => !a.slotModel ? (gaCallWanted(X, a) ? `<p class="note warn ga-call-note ga-call-off">${esc(T(GA_CALL_OFF))}</p>` : '')
+  const gaCallWarn = (file, X, a) => !a.slotModel && a.model === 'b39b0ae6' && a.record === 'donor'
+    ? '<p class="note warn ga-call-note ga-call-off">Use an open exterior parking spot. An indoor garage can destroy the jet. The genuine item may be absent from ScooterBrothers. Personal vehicle activation can change the wheel.</p>'
+    : !a.slotModel ? (gaCallWanted(X, a) ? `<p class="note warn ga-call-note ga-call-off">${esc(T(GA_CALL_OFF))}</p>` : '')
     : gaSlotUsed(file, a, a.slotModel) ? `<p class="note warn ga-call-note ga-call-dup">${esc(T(GA_CALL_DUP))}</p>` : '';
   // CRASH-PRONE pick (garage.py CRASH_WARN_MODELS / CRASH_WARN_POLICE_SPEC and the ScooterBrothers calls): players
   // report the game can crash when this vehicle is spawned ('20 Marshall, Pulsebike, Police Riot), when it is on police
@@ -21681,7 +21694,8 @@
       if (a) { if (el.checked && gaExpOn(s.file) && slot && !a.policeSpec) { a.slotModel = slot; a.record = 'donor'; delete a.noCall; } else { delete a.slotModel; a.noCall = true; } }
     } else if (d.gaCallSlot !== undefined) {         // the road car whose slot it takes
       const a = g.add[d.gaCallSlot];
-      if (a?.slotModel && gaIndex(G).byId.get(el.value)?.slotCar) a.slotModel = el.value;
+      if (a?.slotModel && el.value === 'catalogue' && gaExpOn(s.file)) gaLazerCatalogue(a);
+      else if (a?.slotModel && gaIndex(G).byId.get(el.value)?.slotCar) a.slotModel = el.value;
     } else if (d.gaArmed !== undefined) {            // the call armed (garage.py ARMED BUILDS; experimental)
       const a = g.add[d.gaArmed];
       if (a) { if (el.checked && gaExpOn(s.file) && gaArmedOk(gaIndex(G), a)) a.armed = true; else delete a.armed; }

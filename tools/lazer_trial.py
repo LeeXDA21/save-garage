@@ -70,14 +70,45 @@ def trial(data, spot):
                          sha256={k: digest(v) for k, v in results.items()})
 
 
-def export(source, spot, folder):
+def registration_trials(data, spot):
+    """Start from the tested, shared B copy. Registration never forces active status."""
+    state = g.read(data)
+    cars = [c for c in state['vehicles'] if c['model'] == 'b39b0ae6']
+    require(len(cars) == 1 and cars[0]['spotId'] == spot and cars[0]['ownerEdit']
+            and cars[0]['item'] == '97f01789' and not cars[0]['tracked']
+            and any(s['ambient'] and s['id'] == spot for s in state['spots']), 'need parked B')
+    key = cars[0]['key']
+    save = g.fl.Save(data)
+    view = g._view(save.text(g.SEC_INV))
+    row, = [v for v in view['vehicles'] if g.fl.hexid(v['cols'][g.V_KEY] & g.M32) == key]
+    require(row['cols'][g.V_OWNER] == 0 and row['cols'][g.V_BITS] == g.PARKED_BITS, 'need shared B')
+    results = {'B-shared': data}
+    for name, owner in g.OWNER_MAP.items():
+        request = {'experimental': True, 'owners': [{'key': key, 'owner': name}]}
+        changed, _ = g.apply(data, request)
+        candidate = g.fl.Save(changed)
+        expected = json.loads(save.text(g.SEC_INV))
+        table = expected[g.fl.CODE][g.fl.key(g.SEC_INV)][g.K_INVS][0][g.K_VEH]
+        table[g.V_OWNER]['$data'][row['pos']] = g._s32(owner)
+        require(json.loads(candidate.text(g.SEC_INV)) == expected, 'unexpected inventory change')
+        check = g.fl.Save(data)
+        check.set_text(g.SEC_INV, candidate.text(g.SEC_INV))
+        require(check.build() == changed and candidate.build() == changed, 'unexpected container change')
+        results['owner-' + name] = changed
+    return results, dict(spot=spot, row=row['pos'], column=g.V_OWNER, old=0,
+                         replacements={n: g._s32(v) for n, v in g.OWNER_MAP.items()},
+                         sha256={k: digest(v) for k, v in results.items()})
+
+
+def export(source, spot, folder, *, registration=False):
     require(source.name.startswith('SARC') and len(source.name) == 8 and source.name[4:].isdigit()
             and source.name != 'SARC0000', 'use a manual SARC slot')
     require(not folder.exists(), 'output already exists')
     require(source.resolve().parent not in folder.resolve().parents, 'use a separate output directory')
     require(Path(__file__).resolve().parents[1] not in folder.resolve().parents,
             'private saves must stay outside the repository')
-    results, manifest = trial(source.read_bytes(), spot)
+    generate = registration_trials if registration else trial
+    results, manifest = generate(source.read_bytes(), spot)
     folder.mkdir(parents=True, exist_ok=False)
     for name, data in results.items():
         dest = folder / name / source.name
@@ -85,15 +116,17 @@ def export(source, spot, folder):
         with dest.open('xb') as stream:
             stream.write(data)
         require(dest.read_bytes() == data, 'copy verification failed')
-    require(source.read_bytes() == results['control'], 'source changed during export')
+    require(source.read_bytes() == results['B-shared' if registration else 'control'],
+            'source changed during export')
     with (folder / 'manifest.json').open('x', encoding='utf-8') as stream:
         json.dump(manifest, stream, indent=2)
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--registration', action='store_true', help='compare character owners on parked B')
     parser.add_argument('source', type=Path)
-    parser.add_argument('spot', help='free safehouse parking ID from Garage')
+    parser.add_argument('spot', help='safehouse parking ID, occupied by B for --registration')
     parser.add_argument('folder', type=Path, help='new private directory outside the source folder')
     args = parser.parse_args()
-    export(args.source, args.spot, args.folder)
+    export(args.source, args.spot, args.folder, registration=args.registration)
