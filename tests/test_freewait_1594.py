@@ -66,7 +66,7 @@ class FreeQueue:
                 'reopenIn': max(0, int(math.ceil(self.opens - t))) if self.reopen_in and closed else None,
                 'freeQueued': 308 if closed else 0, 'workers': 27, 'age': 0}
 
-    def __call__(self, args, timeout=320, key=True, data=None, stall=None, cwd=None):
+    def __call__(self, args, timeout=320, key=True, data=None, stall=None, cwd=None, floor=1, stop=None):
         url = next(a for a in reversed(args) if str(a).startswith('http'))
         if args[:2] == ['-X', 'POST']:
             with self.lock:
@@ -359,7 +359,7 @@ class Page(unittest.TestCase):
 
     def test_every_new_text_in_14_languages_without_dashes_or_priority(self):
         langs = sorted((ROOT / 'ui' / 'i18n').glob('*.json'))
-        self.assertEqual(len(langs), 14)
+        self.assertEqual(len(langs), 15)
         for p in langs:
             d = json.loads(p.read_text('utf-8'))
             for k in self.NEW:
